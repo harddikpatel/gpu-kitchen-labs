@@ -1,0 +1,12 @@
+docker.io/vllm/vllm-openai:v0.35.0-x86_64
+READY_after_325s
+(EngineCore pid=101) INFO [default_loader.py:572] Loading weights took 82.44 seconds
+(EngineCore pid=101) INFO [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=101) INFO [gpu_worker.py:866] Available KV cache memory: 4.34 GiB
+(EngineCore pid=101) INFO [gpu_worker.py:1237] Free memory on device (21.78/22.04 GiB) on startup. Desired GPU memory utilization is (0.9, 19.83 GiB). Actual usage is 14.46 GiB for consumed memory (weights + non-torch), 1.04 GiB for peak activation, and 0.46 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4005133005` (3.73 GiB) to fit into requested memory, or `--kv-cache-memory=6098628096` (5.68 GiB) to fully utilize gpu memory. Current kv cache memory in use is 4.34 GiB.
+(EngineCore pid=101) INFO [extensible_kv_cache.py:710] Memory after warmup: 6.78 GiB free, 0.05 GiB committed to the KV cache, 1.04 GiB kept for transient activations (1.04 GiB allocated at peak, 0.57 GiB of torch reservation growth); 1120 KV cache blocks (3.83 GiB) fit within the requested 19.83 GiB. Torch may reserve up to 17.09 GiB.
+(EngineCore pid=101) INFO [kv_cache_utils.py:1218] GPU KV cache size: 71,680 tokens, Maximum concurrency for 8,192 tokens per request: 8.75x
+(EngineCore pid=101) INFO [extensible_kv_cache.py:546] Extended KV cache to 1120 blocks (3.83 GiB).
+(EngineCore pid=101) INFO [core.py:445] init engine (profile, create kv cache, warmup model) took 46.02 s (compilation: 25.44 s)
+INFO:     Application startup complete.
+	

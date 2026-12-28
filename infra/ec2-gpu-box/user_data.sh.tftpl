@@ -1,0 +1,6 @@
+#!/bin/bash
+# Cost guard: shut down after a fixed time. Shutdown behavior is "terminate",
+# so a forgotten instance stops billing on its own.
+shutdown -h +${auto_shutdown_minutes} "upskill auto-shutdown"
+mkdir -p /home/ubuntu/hf-cache /home/ubuntu/results
+chown ubuntu:ubuntu /home/ubuntu/hf-cache /home/ubuntu/results

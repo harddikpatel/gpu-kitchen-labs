@@ -1,0 +1,27 @@
+## E2 prefill cost
+e2-in256       ok=100/100 req/s=1.66 out_tok/s=213 TTFT p50/p99=683/1144 ms TPOT p50/p99=60.6/67.1 ms ITL p99=115.1 ms
+e2-in4096      ok=100/100 req/s=0.58 out_tok/s=74 TTFT p50/p99=3023/16954 ms TPOT p50/p99=187.8/197.1 ms ITL p99=626.0 ms
+## E3 prefix caching ON (default)
+e3-prefix-on   ok=100/100 req/s=1.47 out_tok/s=188 TTFT p50/p99=1349/2340 ms TPOT p50/p99=68.4/76.5 ms ITL p99=452.6 ms
+vllm:prefix_cache_queries_total 1.025062e+06
+vllm:prefix_cache_hits_total 111232.0
+READY Qwen/Qwen2.5-7B-Instruct --max-model-len 8192 --gpu-memory-utilization 0.90 --no-enable-prefix-caching after 200s
+[extensible_kv_cache.py:710] Memory after warmup: 6.78 GiB free, 0.05 GiB committed to the KV cache, 1.04 GiB kept for transient activations (1.04 GiB allocated at peak, 0.57 GiB of torch reservation growth); 1120 KV cache blocks (3.83 GiB) fit within the requested 19.83 GiB. Torch may reserve up to 17.09 GiB.
+[kv_cache_utils.py:1218] GPU KV cache size: 71,680 tokens, Maximum concurrency for 8,192 tokens per request: 8.75x
+e3-prefix-off  ok=100/100 req/s=1.24 out_tok/s=159 TTFT p50/p99=1609/4182 ms TPOT p50/p99=81.5/91.3 ms ITL p99=537.6 ms
+## E4 AWQ
+READY Qwen/Qwen2.5-7B-Instruct-AWQ --max-model-len 8192 --gpu-memory-utilization 0.90 after 135s
+[extensible_kv_cache.py:710] Memory after warmup: 15.67 GiB free, 0.05 GiB committed to the KV cache, 1.03 GiB kept for transient activations (1.03 GiB allocated at peak, 0.57 GiB of torch reservation growth); 3712 KV cache blocks (12.69 GiB) fit within the requested 19.83 GiB. Torch may reserve up to 8.21 GiB.
+[kv_cache_utils.py:1218] GPU KV cache size: 237,568 tokens, Maximum concurrency for 8,192 tokens per request: 29.00x
+e4-awq-c16     ok=160/160 req/s=2.04 out_tok/s=261 TTFT p50/p99=1675/4548 ms TPOT p50/p99=48.5/60.0 ms ITL p99=598.1 ms
+e4-awq-c64     ok=256/256 req/s=4.44 out_tok/s=568 TTFT p50/p99=1314/11016 ms TPOT p50/p99=53.1/192.8 ms ITL p99=696.6 ms
+AWQ answer: A GPU, or Graphics Processing Unit, is a specialized electronic circuit that accelerates the creation of images and visualizations in a computer by taking on some of the processing load from the CPU.
+## E5 memory knobs
+READY Qwen/Qwen2.5-7B-Instruct --max-model-len 4096 --gpu-memory-utilization 0.80 after 195s
+[extensible_kv_cache.py:710] Memory after warmup: 6.78 GiB free, 0.05 GiB committed to the KV cache, 1.04 GiB kept for transient activations (1.04 GiB allocated at peak, 0.57 GiB of torch reservation growth); 464 KV cache blocks (1.59 GiB) fit within the requested 17.63 GiB. Torch may reserve up to 19.34 GiB.
+[kv_cache_utils.py:1218] GPU KV cache size: 29,696 tokens, Maximum concurrency for 4,096 tokens per request: 7.25x
+READY Qwen/Qwen2.5-7B-Instruct --max-model-len 4096 --gpu-memory-utilization 0.95 after 215s
+[extensible_kv_cache.py:710] Memory after warmup: 6.78 GiB free, 0.05 GiB committed to the KV cache, 1.04 GiB kept for transient activations (1.04 GiB allocated at peak, 0.57 GiB of torch reservation growth); 1392 KV cache blocks (4.76 GiB) fit within the requested 20.93 GiB. Torch may reserve up to 16.17 GiB.
+[kv_cache_utils.py:1218] GPU KV cache size: 89,088 tokens, Maximum concurrency for 4,096 tokens per request: 21.75x
+## done
+	

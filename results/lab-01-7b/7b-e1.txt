@@ -1,0 +1,34 @@
+## E1
+e1-c1          ok=20/20 req/s=0.13 out_tok/s=17 TTFT p50/p99=270/285 ms TPOT p50/p99=56.8/56.9 ms ITL p99=57.2 ms
+e1-c4          ok=40/40 req/s=0.49 out_tok/s=63 TTFT p50/p99=312/1201 ms TPOT p50/p99=59.0/64.8 ms ITL p99=60.1 ms
+e1-c16         ok=160/160 req/s=1.44 out_tok/s=184 TTFT p50/p99=1370/3415 ms TPOT p50/p99=79.7/91.1 ms ITL p99=537.7 ms
+e1-c64         ok=256/256 req/s=2.16 out_tok/s=276 TTFT p50/p99=2322/17596 ms TPOT p50/p99=202.6/243.9 ms ITL p99=602.4 ms
+## metrics during c64
+t+15 s
+vllm:num_requests_running 19.0
+vllm:num_requests_waiting 45.0
+vllm:kv_cache_usage_perc 0.28507596067917784
+t+30 s
+vllm:num_requests_running 64.0
+vllm:num_requests_waiting 0.0
+vllm:kv_cache_usage_perc 0.9722966934763182
+t+45 s
+vllm:num_requests_running 60.0
+vllm:num_requests_waiting 0.0
+vllm:kv_cache_usage_perc 0.9231456657730116
+## dmon
+# gpu     sm    mem    enc    dec    jpg    ofa     fb   bar1   ccpm 
+# Idx      %      %      %      %      %      %     MB     MB     MB 
+    0      0      0      0      0      0      0  19790  19790      0 
+    0      0      0      0      0      0      0  19790  19790      0 
+    0      0      0      0      0      0      0  19790  19790      0 
+    0    100     52      0      0      0      0  19790  19790      0 
+    0    100     51      0      0      0      0  19790  19790      0 
+    0    100     51      0      0      0      0  19790  19790      0 
+    0    100    100      0      0      0      0  19790  19790      0 
+    0    100    100      0      0      0      0  19790  19790      0 
+    0    100     52      0      0      0      0  19790  19790      0 
+    0    100     52      0      0      0      0  19790  19790      0 
+    0    100     50      0      0      0      0  19790  19790      0 
+    0    100     56      0      0      0      0  19790  19790      0 
+	

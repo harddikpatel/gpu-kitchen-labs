@@ -54,7 +54,9 @@ Qwen2.5-7B-Instruct, BF16, vLLM v0.35.0, one L4 on-demand (0.8048 USD/h), 1,024 
 - AWQ 4-bit: KV cache 237,568 tokens, 568 output tok/s at concurrency 64 (0.39 USD per 1M).
 - The session took about 54 minutes and cost about 0.72 USD.
 
-Full tables and findings: [results/lab-01-results.md](results/lab-01-results.md). Raw benchmark output: [results/lab-01-7b/](results/lab-01-7b/).
+- A second run on spot added concurrency 128, a quality check (30 own prompts and GSM8K) and an FP8 KV cache test. FP8 KV held 1.63 times the tokens and ran 46% faster at concurrency 64, but GSM8K fell from 73.6% to 1.2%.
+
+Full tables and findings: [results/lab-01-results.md](results/lab-01-results.md). Raw output: [results/lab-01-7b/](results/lab-01-7b/) and [results/lab-01-run2/](results/lab-01-run2/). Run 2 scripts: [labs/lab-01-run2/](labs/lab-01-run2/).
 
 ## Layout
 

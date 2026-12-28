@@ -1,0 +1,30 @@
+{"id": 1, "cat": "math", "prompt": "A shop sells pens at 3 USD each. Tom buys 7 pens and pays with a 50 USD note. How much change does he get in USD? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "29"}
+{"id": 2, "cat": "math", "prompt": "What is 17 multiplied by 24? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "408"}
+{"id": 3, "cat": "math", "prompt": "A train travels 180 km in 2.5 hours. What is its average speed in km/h? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "72"}
+{"id": 4, "cat": "math", "prompt": "Sara has 3 boxes with 12 apples each. She gives away 15 apples. How many apples are left? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "21"}
+{"id": 5, "cat": "math", "prompt": "What is 15% of 260? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "39"}
+{"id": 6, "cat": "math", "prompt": "A GPU has 24 GB of memory. The model weights use 15 GB. How many GB are left? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "9"}
+{"id": 7, "cat": "math", "prompt": "5 workers build a wall in 12 days. How many days do 10 workers need at the same rate? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "6"}
+{"id": 8, "cat": "math", "prompt": "What is the sum of the whole numbers from 1 to 20? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "210"}
+{"id": 9, "cat": "math", "prompt": "A rectangle is 8 cm wide and 13 cm long. What is its area in square cm? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "104"}
+{"id": 10, "cat": "math", "prompt": "Each request needs 1,152 tokens of cache. The cache holds 71,680 tokens. How many complete requests fit at once? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "62"}
+{"id": 11, "cat": "fact", "prompt": "What is the capital city of Australia? Reply in one short sentence.", "check": "contains", "expect": "canberra"}
+{"id": 12, "cat": "fact", "prompt": "What is the chemical symbol for gold? Reply with the symbol only.", "check": "contains", "expect": "au"}
+{"id": 13, "cat": "fact", "prompt": "Which planet is known as the Red Planet? Reply in one short sentence.", "check": "contains", "expect": "mars"}
+{"id": 14, "cat": "fact", "prompt": "Who wrote the novel Pride and Prejudice? Reply in one short sentence.", "check": "contains", "expect": "austen"}
+{"id": 15, "cat": "fact", "prompt": "How many bits are in one byte? End with a last line in the form 'Answer: <number>'.", "check": "number", "expect": "8"}
+{"id": 16, "cat": "fact", "prompt": "What is the largest ocean on Earth? Reply in one short sentence.", "check": "contains", "expect": "pacific"}
+{"id": 17, "cat": "format", "prompt": "Return only JSON with the keys \"city\" and \"country\" for the location of the Eiffel Tower. No other text, no code fence.", "check": "json_city", "expect": "paris"}
+{"id": 18, "cat": "format", "prompt": "Answer with exactly one word: what colour is the sky on a clear day?", "check": "one_word", "expect": "blue"}
+{"id": 19, "cat": "format", "prompt": "List exactly three fruits as a list. Each line starts with '- '. Write nothing else.", "check": "three_bullets", "expect": ""}
+{"id": 20, "cat": "format", "prompt": "Write the word 'kitchen' backwards. Reply with only the result.", "check": "exact", "expect": "nehctik"}
+{"id": 21, "cat": "format", "prompt": "Translate 'good morning' into French. Reply with only the translation.", "check": "contains", "expect": "bonjour"}
+{"id": 22, "cat": "format", "prompt": "Reply in capital letters only: what is the opposite of hot?", "check": "upper_contains", "expect": "COLD"}
+{"id": 23, "cat": "logic", "prompt": "All bloops are razzies. All razzies are lazzies. Are all bloops definitely lazzies? Start your reply with Yes or No.", "check": "starts", "expect": "yes"}
+{"id": 24, "cat": "review", "prompt": "Write a Python function is_prime(n) that returns True if n is a prime number. Code only.", "check": "manual", "expect": ""}
+{"id": 25, "cat": "review", "prompt": "Write one SQL query that returns the 5 customers with the highest total order amount from a table orders(customer_id, amount).", "check": "manual", "expect": ""}
+{"id": 26, "cat": "review", "prompt": "Explain what a KV cache is to a 10-year-old in 3 sentences.", "check": "manual", "expect": ""}
+{"id": 27, "cat": "review", "prompt": "Summarise in one sentence: Prefill reads the whole prompt at once and is limited by compute. Decode writes one token at a time and is limited by memory bandwidth, because each step reads all model weights again.", "check": "manual", "expect": ""}
+{"id": 28, "cat": "review", "prompt": "Give a bash one-liner that counts the total number of lines in all .log files in the current folder.", "check": "manual", "expect": ""}
+{"id": 29, "cat": "review", "prompt": "Write a short, polite email (under 60 words) that declines a meeting invitation for Friday.", "check": "manual", "expect": ""}
+{"id": 30, "cat": "review", "prompt": "Explain in 2 sentences why the sky looks blue.", "check": "manual", "expect": ""}

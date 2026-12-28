@@ -61,7 +61,7 @@ resource "aws_instance" "gpu" {
   subnet_id                            = data.aws_subnet.lab.id
   vpc_security_group_ids               = [aws_security_group.box.id]
   iam_instance_profile                 = aws_iam_instance_profile.ssm.name
-  instance_initiated_shutdown_behavior = "terminate"
+  instance_initiated_shutdown_behavior = var.use_spot ? null : "terminate"
 
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
     auto_shutdown_minutes = var.auto_shutdown_minutes

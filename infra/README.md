@@ -45,10 +45,10 @@ Never skip step 3. Karpenter nodes, load balancers and EBS volumes created from 
 | Guard | Effect |
 | ----- | ------ |
 | Spot, one-time | About 0.64 to 0.73 USD/h instead of 0.8048 USD/h on-demand in us-east-1 |
-| Auto-shutdown after 240 min, shutdown behavior `terminate` | A forgotten instance stops by itself; worst case about 3 USD |
+| Auto-shutdown after 240 min; on-demand sets shutdown behavior `terminate`, and a one-time spot instance always terminates | A forgotten instance stops by itself; worst case about 3 USD |
 | AWS Budget (set one up) | Email at 80% of a small monthly limit, e.g. 10 USD |
 | `verify-clean.sh` after every destroy | Catches leftovers |
 
 After an auto-shutdown or a spot interruption the instance is gone, but Terraform state still lists it. Run `terraform destroy` anyway to remove the role and security group.
 
-The SSM agent on the DLAMI registers on its own; the instance shows up in `aws ssm describe-instance-information`. Shutdown behavior `terminate` together with one-time spot has only been tested on-demand so far, because there was no spot capacity during the test runs.
+The SSM agent on the DLAMI registers on its own; the instance shows up in `aws ssm describe-instance-information`. AWS rejects a shutdown behavior on spot instances ("Modifying 'instanceInitiatedShutdownBehavior' is not supported for spot instances"), so the stack sets it only on-demand. A one-time spot instance can't be stopped, so the auto-shutdown terminates it.

@@ -24,6 +24,7 @@ A sampler writes one CSV row every 2 s (`running`, `waiting`, `kv_perc`, GPU use
 | `lib.sh` | instance | server restart, sampler, bench, ramp, quality |
 | `run-*.sh` | instance | one phase each |
 | `quality.py`, `prompts.jsonl` | instance | 30 prompts at temperature 0; 23 scored by a fixed check, 7 for side-by-side review |
+| `lmeval-freeze.txt` (written to the results) | instance | the dependency versions pip installed with `lm-eval[api]==0.4.13`. Only lm-eval itself is pinned, so install from this file (`pip install -r`) to repeat a run with the same versions |
 | `ssm.sh`, `push.sh`, `phase.sh`, `fetch.sh` | your machine | run commands and copy files over SSM, no inbound ports |
 | `mask.sh`, `mask.js` | your machine | hide IDs and IPs in terminal and console recordings |
 | `shot-list.md` | | video plan |

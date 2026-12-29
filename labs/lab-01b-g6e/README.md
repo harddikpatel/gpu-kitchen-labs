@@ -42,17 +42,17 @@ Run the phases in this order: `bf16` installs lm-eval for the others, and `calib
 
    ```bash
    terraform plan -var lab=lab-01b -var instance_type=g6e.xlarge -var use_spot=false \
-     -var auto_shutdown_minutes=300 -out lab.tfplan
+     -var auto_shutdown_minutes=300 -var root_volume_gb=200 -out lab.tfplan
    terraform apply lab.tfplan
    ```
 
-   On-demand, because the spot placement score for g6e.xlarge was 1 in every us-east-1 zone. The instance terminates itself after 300 min.
+   On-demand, because the spot placement score for g6e.xlarge was 1 in every us-east-1 zone. The instance terminates itself after 300 min. The root disk is 200 GB: four models, the vLLM image and the llm-compressor venv do not fit well in 150 GB.
 2. Wait for the instance to be online in Systems Manager, then `./push.sh`.
 3. `./phase.sh bf16`, `./phase.sh awq`, `./phase.sh awq-seq64`, `./phase.sh fp8w`, `./phase.sh fp8kv`, `./phase.sh fp8kv-e5m2`, `./phase.sh calib`, `./phase.sh fp8kv-cal`.
 4. `./fetch.sh ../../results/lab-01b-g6e`.
 5. `terraform destroy` with the same `-var` flags, then `../../infra/verify-clean.sh`.
 
-About 2.7 to 3.2 h at 1.861 USD/h on-demand in us-east-1: about 5 to 6 USD.
+About 2.7 to 3.2 h at 1.861 USD/h on-demand in us-east-1: about 5 to 6 USD. Destroy by the 3.5 h mark at the latest; if phases are still running then, drop `fp8w` and keep the clipping test.
 
 ## Files
 

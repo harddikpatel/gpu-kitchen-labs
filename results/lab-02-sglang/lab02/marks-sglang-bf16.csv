@@ -1,0 +1,18 @@
+t,label
+1798599898,start sglang-bf16-c1
+1798599980,end sglang-bf16-c1
+1798599995,start sglang-bf16-c4
+1798600053,end sglang-bf16-c4
+1798600068,start sglang-bf16-c16
+1798600145,end sglang-bf16-c16
+1798600160,start sglang-bf16-c64
+1798600288,end sglang-bf16-c64
+1798600303,start sglang-bf16-c128
+1798600551,end sglang-bf16-c128
+1798600566,start sglang-bf16-prefix-c16
+1798600691,end sglang-bf16-prefix-c16
+1798600706,start sglang-bf16-prefix-c64
+1798600761,end sglang-bf16-prefix-c64
+1798600776,start quality
+1798600796,start gsm8k
+1798601099,end gsm8k

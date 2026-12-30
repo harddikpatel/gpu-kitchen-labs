@@ -1,0 +1,4358 @@
+{
+  "schema_version": "1.1",
+  "aiperf_version": "0.15.0",
+  "benchmark_id": "e17d52296e8f",
+  "summary": {
+    "endpoints_configured": [
+      "http://localhost:8000/metrics"
+    ],
+    "endpoints_successful": [
+      "http://localhost:8000/metrics"
+    ],
+    "start_time": "2026-12-30T03:45:55.093725",
+    "end_time": "2026-12-30T03:46:28.377270",
+    "endpoint_info": {
+      "http://localhost:8000/metrics": {
+        "total_fetches": 110,
+        "first_fetch_ns": 1798602352090140750,
+        "last_fetch_ns": 1798602390387689028,
+        "avg_fetch_latency_ms": 17.88959490909091,
+        "unique_updates": 110,
+        "first_update_ns": 1798602352090140750,
+        "last_update_ns": 1798602390387689028,
+        "duration_seconds": 38.297548278,
+        "avg_update_interval_ms": 351.35365392660555,
+        "median_update_interval_ms": 333.301757
+      }
+    },
+    "phase_time_ranges": {
+      "profiling": {
+        "start_ns": 1798602355093724825,
+        "end_ns": 1798602388377269476
+      }
+    }
+  },
+  "metrics_phase": "profiling",
+  "metrics": {
+    "sglang:cache_hit_rate": {
+      "type": "gauge",
+      "description": "The prefix cache hit rate.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.013800674351133073,
+            "min": 0.0,
+            "max": 0.022792022792022793,
+            "std": 0.011190872283928413,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.022792022792022793,
+            "p75": 0.022792022792022793,
+            "p90": 0.022792022792022793,
+            "p95": 0.022792022792022793,
+            "p99": 0.022792022792022793
+          }
+        }
+      ]
+    },
+    "sglang:cached_tokens": {
+      "type": "counter",
+      "description": "Number of cached prompt tokens by source (device/host/storage).",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "cache_source": "device",
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "total": 144.0,
+            "rate": 7.737176279768949
+          }
+        }
+      ]
+    },
+    "sglang:context_len": {
+      "type": "gauge",
+      "description": "Maximum context length.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 8192.0,
+            "min": 8192.0,
+            "max": 8192.0,
+            "std": 0.0,
+            "p1": 8192.0,
+            "p5": 8192.0,
+            "p10": 8192.0,
+            "p25": 8192.0,
+            "p50": 8192.0,
+            "p75": 8192.0,
+            "p90": 8192.0,
+            "p95": 8192.0,
+            "p99": 8192.0
+          }
+        }
+      ]
+    },
+    "sglang:cuda_graph_passes": {
+      "type": "counter",
+      "description": "Total number of forward passes categorized by CUDA graph.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "decode_cuda_graph",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 1016.0,
+            "rate": 26.52911336843044
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "prefill_cuda_graph",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 8.0,
+            "rate": 0.20889065644433416
+          }
+        }
+      ]
+    },
+    "sglang:decode_sum_seq_lens": {
+      "type": "gauge",
+      "description": "The sum of all sequence lengths in decode.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 744.5321100917431,
+            "min": 0.0,
+            "max": 1178.0,
+            "std": 536.9891296369825,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 1091.0,
+            "p75": 1152.0,
+            "p90": 1164.0,
+            "p95": 1169.0,
+            "p99": 1178.0
+          }
+        }
+      ]
+    },
+    "sglang:dp_attention_pairs": {
+      "type": "counter",
+      "description": "Causal (query, key) pairs attended by MLP-sync steps on this DP rank, pricing every layer as full attention: a decode row reads its sequence, a prefill chunk its prefix plus the pairs within the chunk. kind=scheduled: this rank; kind=imbalance: the busiest rank's excess over this rank. The context-length counterpart of sglang:dp_attention_tokens_total; like it, speculative-decode steps count one query per row. Sliding-window layers execute fewer pairs than counted, so on hybrid-SWA models long rows are overstated.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "kind": "imbalance",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "kind": "scheduled",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:dp_attention_steps": {
+      "type": "counter",
+      "description": "MLP-sync steps on this DP rank. rank_state=idle: this rank had no tokens and only ran to keep the DP collectives in lockstep.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "rank_state": "active",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "rank_state": "idle",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:dp_attention_sync_wait_seconds": {
+      "type": "histogram",
+      "description": "Wall time of this DP rank's scheduler MLP-sync all-gather per step. On the gloo path (the default with overlap scheduling) this is waiting for the slowest rank; on the device-group paths it also includes the gather's stream sync.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "count": 0
+          },
+          "buckets": {
+            "0.0001": 0,
+            "0.00025": 0,
+            "0.0005": 0,
+            "0.001": 0,
+            "0.0025": 0,
+            "0.005": 0,
+            "0.01": 0,
+            "0.025": 0,
+            "0.05": 0,
+            "0.1": 0,
+            "0.25": 0,
+            "0.5": 0,
+            "1.0": 0,
+            "+Inf": 0
+          }
+        }
+      ]
+    },
+    "sglang:dp_attention_token_imbalance_ratio": {
+      "type": "histogram",
+      "description": "Per MLP-sync step, max tokens over mean tokens across the DP ranks (1.0 = balanced, num_dp_ranks = one busy rank). Reported once per engine, by the scheduler of DP rank 0.",
+      "unit": "ratio",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "count": 0
+          },
+          "buckets": {
+            "1.0": 0,
+            "1.5": 0,
+            "2.0": 0,
+            "2.5": 0,
+            "3.0": 0,
+            "4.0": 0,
+            "5.0": 0,
+            "7.5": 0,
+            "10.0": 0,
+            "15.0": 0,
+            "20.0": 0,
+            "30.0": 0,
+            "45.0": 0,
+            "60.0": 0,
+            "+Inf": 0
+          }
+        }
+      ]
+    },
+    "sglang:dp_attention_tokens": {
+      "type": "counter",
+      "description": "Tokens of MLP-sync steps on this DP rank. kind=scheduled: tokens this rank ran; kind=imbalance: tokens the busiest rank ran beyond this rank, i.e. capacity lost to DP imbalance on this rank. On speculative-decode steps the unit is batch rows (requests).",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "kind": "imbalance",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "kind": "scheduled",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:e2e_request_latency_seconds": {
+      "type": "histogram",
+      "description": "Histogram of End-to-end request latency in seconds",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "false",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 0
+          },
+          "buckets": {
+            "0.1": 0,
+            "0.2": 0,
+            "0.4": 0,
+            "0.6": 0,
+            "0.8": 0,
+            "1.0": 0,
+            "2.0": 0,
+            "4.0": 0,
+            "6.0": 0,
+            "8.0": 0,
+            "10.0": 0,
+            "20.0": 0,
+            "40.0": 0,
+            "60.0": 0,
+            "80.0": 0,
+            "100.0": 0,
+            "200.0": 0,
+            "400.0": 0,
+            "600.0": 0,
+            "1200.0": 0,
+            "1800.0": 0,
+            "2400.0": 0,
+            "+Inf": 0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "true",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 7,
+            "sum": 19.68267916700006,
+            "avg": 2.811811309571437,
+            "count_rate": 0.3238859245569724,
+            "sum_rate": 0.9107061056802963,
+            "p1_estimate": 2.4026138305855507,
+            "p5_estimate": 2.432052848032962,
+            "p10_estimate": 2.468851619842227,
+            "p25_estimate": 2.5905808221628757,
+            "p50_estimate": 2.808573341887764,
+            "p75_estimate": 3.026565861612652,
+            "p90_estimate": 3.1573613734475847,
+            "p95_estimate": 3.2009598773925623,
+            "p99_estimate": 3.235838680548545
+          },
+          "buckets": {
+            "0.1": 0,
+            "0.2": 0,
+            "0.4": 0,
+            "0.6": 0,
+            "0.8": 0,
+            "1.0": 0,
+            "2.0": 0,
+            "4.0": 7,
+            "6.0": 7,
+            "8.0": 7,
+            "10.0": 7,
+            "20.0": 7,
+            "40.0": 7,
+            "60.0": 7,
+            "80.0": 7,
+            "100.0": 7,
+            "200.0": 7,
+            "400.0": 7,
+            "600.0": 7,
+            "1200.0": 7,
+            "1800.0": 7,
+            "2400.0": 7,
+            "+Inf": 7
+          }
+        }
+      ]
+    },
+    "sglang:full_token_usage": {
+      "type": "gauge",
+      "description": "The token usage for full attention layers.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.002470331590358623,
+            "min": 0.0,
+            "max": 0.00499219301435202,
+            "std": 0.0023536167023573123,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.000029944602485402005,
+            "p50": 0.004508801574230531,
+            "p75": 0.004701302590208115,
+            "p90": 0.004848458922422091,
+            "p95": 0.004932303809381216,
+            "p99": 0.004981926293499883
+          }
+        }
+      ]
+    },
+    "sglang:gen_throughput": {
+      "type": "gauge",
+      "description": "The generation throughput (token/s).",
+      "unit": "tokens/s",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 22.687557015802806,
+            "min": 0.0,
+            "max": 52.38852027069688,
+            "std": 24.103639193075026,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.8305467905914974,
+            "p75": 52.259889081636125,
+            "p90": 52.32874328624836,
+            "p95": 52.34635180389891,
+            "p99": 52.38852027069688
+          }
+        }
+      ]
+    },
+    "sglang:generation_tokens": {
+      "type": "counter",
+      "description": "Number of generation tokens processed.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "false",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "true",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "total": 896.0,
+            "rate": 41.45739834329247
+          }
+        }
+      ]
+    },
+    "sglang:generation_tokens_histogram": {
+      "type": "histogram",
+      "description": "Histogram of generation token length.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 8,
+            "sum": 1024.0,
+            "avg": 128.0,
+            "count_rate": 0.20889065644433416,
+            "sum_rate": 26.738004024874773,
+            "p1_estimate": 100.0,
+            "p5_estimate": 100.0,
+            "p10_estimate": 100.0,
+            "p25_estimate": 100.0,
+            "p50_estimate": 115.0625,
+            "p75_estimate": 158.8125,
+            "p90_estimate": 185.0625,
+            "p95_estimate": 193.8125,
+            "p99_estimate": 200.8125
+          },
+          "buckets": {
+            "100.0": 0,
+            "300.0": 8,
+            "500.0": 8,
+            "700.0": 8,
+            "1000.0": 8,
+            "1500.0": 8,
+            "2000.0": 8,
+            "3000.0": 8,
+            "4000.0": 8,
+            "5000.0": 8,
+            "6000.0": 8,
+            "7000.0": 8,
+            "8000.0": 8,
+            "9000.0": 8,
+            "10000.0": 8,
+            "12500.0": 8,
+            "15000.0": 8,
+            "17500.0": 8,
+            "20000.0": 8,
+            "22500.0": 8,
+            "25000.0": 8,
+            "27500.0": 8,
+            "30000.0": 8,
+            "35000.0": 8,
+            "40000.0": 8,
+            "60000.0": 8,
+            "80000.0": 8,
+            "100000.0": 8,
+            "200000.0": 8,
+            "300000.0": 8,
+            "400000.0": 8,
+            "600000.0": 8,
+            "800000.0": 8,
+            "1e+06": 8,
+            "1.1e+06": 8,
+            "+Inf": 8
+          }
+        }
+      ]
+    },
+    "sglang:graph_memory_usage_gb": {
+      "type": "gauge",
+      "description": "Memory used by captured device graphs in GB.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "phase": "decode",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.279296875,
+            "min": 0.279296875,
+            "max": 0.279296875,
+            "std": 0.0,
+            "p1": 0.279296875,
+            "p5": 0.279296875,
+            "p10": 0.279296875,
+            "p25": 0.279296875,
+            "p50": 0.279296875,
+            "p75": 0.279296875,
+            "p90": 0.279296875,
+            "p95": 0.279296875,
+            "p99": 0.279296875
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "phase": "draft_decode",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "phase": "draft_extend",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "phase": "draft_prefill",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "phase": "prefill",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.947265625,
+            "min": 0.947265625,
+            "max": 0.947265625,
+            "std": 0.0,
+            "p1": 0.947265625,
+            "p5": 0.947265625,
+            "p10": 0.947265625,
+            "p25": 0.947265625,
+            "p50": 0.947265625,
+            "p75": 0.947265625,
+            "p90": 0.947265625,
+            "p95": 0.947265625,
+            "p99": 0.947265625
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "phase": "target_verify",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:http_requests": {
+      "type": "counter",
+      "description": "Total number of HTTP requests by endpoint and method",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/freeze_gc",
+            "method": "POST"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/generate",
+            "method": "POST"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/metrics",
+            "method": "GET"
+          },
+          "stats": {
+            "total": 127.0,
+            "rate": 3.316139171053805
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/model_info",
+            "method": "GET"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/v1/chat/completions",
+            "method": "POST"
+          },
+          "stats": {
+            "total": 7.0,
+            "rate": 0.19865128090402256
+          }
+        }
+      ]
+    },
+    "sglang:http_requests_active": {
+      "type": "gauge",
+      "description": "Number of currently active HTTP requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/freeze_gc",
+            "method": "POST"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/generate",
+            "method": "POST"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/metrics",
+            "method": "GET"
+          },
+          "stats": {
+            "avg": 1.0091743119266054,
+            "min": 1.0,
+            "max": 2.0,
+            "std": 0.09578262852211514,
+            "p1": 1.0,
+            "p5": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/model_info",
+            "method": "GET"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/v1/chat/completions",
+            "method": "POST"
+          },
+          "stats": {
+            "avg": 1.3796296296296295,
+            "min": 0.0,
+            "max": 2.0,
+            "std": 0.5063631106839673,
+            "p1": 1.0,
+            "p5": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 2.0,
+            "p90": 2.0,
+            "p95": 2.0,
+            "p99": 2.0
+          }
+        }
+      ]
+    },
+    "sglang:http_responses": {
+      "type": "counter",
+      "description": "Total number of HTTP responses by endpoint and status code",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/freeze_gc",
+            "method": "POST",
+            "status_code": "200"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/generate",
+            "method": "POST",
+            "status_code": "200"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/metrics",
+            "method": "GET",
+            "status_code": "200"
+          },
+          "stats": {
+            "total": 127.0,
+            "rate": 3.316139171053805
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/model_info",
+            "method": "GET",
+            "status_code": "200"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "endpoint": "/v1/chat/completions",
+            "method": "POST",
+            "status_code": "200"
+          },
+          "stats": {
+            "total": 7.0,
+            "rate": 0.35696404394567127
+          }
+        }
+      ]
+    },
+    "sglang:inter_token_latency_seconds": {
+      "type": "histogram",
+      "description": "Histogram of inter-token latency in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 1005,
+            "sum": 19.20891513899187,
+            "avg": 0.019113348397006836,
+            "count_rate": 41.9675000282293,
+            "sum_rate": 0.8021394493909408,
+            "p1_estimate": 0.018728163493437356,
+            "p5_estimate": 0.018753895914881625,
+            "p10_estimate": 0.01878606144168696,
+            "p25_estimate": 0.018882558022102966,
+            "p50_estimate": 0.019043385656129643,
+            "p75_estimate": 0.01920421329015632,
+            "p90_estimate": 0.019300709870572325,
+            "p95_estimate": 0.01933287539737766,
+            "p99_estimate": 0.02262375594385518
+          },
+          "buckets": {
+            "0.002": 0,
+            "0.004": 0,
+            "0.006": 0,
+            "0.008": 0,
+            "0.01": 0,
+            "0.015": 0,
+            "0.02": 982,
+            "0.025": 1005,
+            "0.03": 1005,
+            "0.035": 1005,
+            "0.04": 1005,
+            "0.06": 1005,
+            "0.08": 1005,
+            "0.1": 1005,
+            "0.2": 1005,
+            "0.4": 1005,
+            "0.6": 1005,
+            "0.8": 1005,
+            "1.0": 1005,
+            "2.0": 1005,
+            "4.0": 1005,
+            "6.0": 1005,
+            "8.0": 1005,
+            "+Inf": 1005
+          }
+        }
+      ]
+    },
+    "sglang:is_cuda_graph": {
+      "type": "gauge",
+      "description": "Whether the batch is using CUDA graph.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:kv_available_tokens": {
+      "type": "gauge",
+      "description": "Number of free token slots in the KV cache pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 230003.90825688074,
+            "min": 224480.0,
+            "max": 233758.0,
+            "std": 3463.719541992299,
+            "p1": 224480.0,
+            "p5": 224480.0,
+            "p10": 224574.0,
+            "p25": 226880.0,
+            "p50": 230367.0,
+            "p75": 233758.0,
+            "p90": 233758.0,
+            "p95": 233758.0,
+            "p99": 233758.0
+          }
+        }
+      ]
+    },
+    "sglang:kv_cache_memory_usage_gb": {
+      "type": "gauge",
+      "description": "Memory used by the KV cache pools in GB.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 12.484451293945312,
+            "min": 12.484451293945312,
+            "max": 12.484451293945312,
+            "std": 0.0,
+            "p1": 12.484451293945312,
+            "p5": 12.484451293945312,
+            "p10": 12.484451293945312,
+            "p25": 12.484451293945312,
+            "p50": 12.484451293945312,
+            "p75": 12.484451293945312,
+            "p90": 12.484451293945312,
+            "p95": 12.484451293945312,
+            "p99": 12.484451293945312
+          }
+        }
+      ]
+    },
+    "sglang:kv_evictable_tokens": {
+      "type": "gauge",
+      "description": "Number of evictable (radix-cached) token slots in the KV cache pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 3183.6146788990827,
+            "min": 0.0,
+            "max": 9285.0,
+            "std": 3279.632321612854,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 2325.0,
+            "p75": 5793.0,
+            "p90": 8105.0,
+            "p95": 9285.0,
+            "p99": 9285.0
+          }
+        }
+      ]
+    },
+    "sglang:kv_used_tokens": {
+      "type": "gauge",
+      "description": "Number of actively used token slots in the KV cache pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 577.4770642201835,
+            "min": 0.0,
+            "max": 1167.0,
+            "std": 550.193208426557,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 7.0,
+            "p50": 1054.0,
+            "p75": 1099.0,
+            "p90": 1133.4,
+            "p95": 1153.0,
+            "p99": 1164.6
+          }
+        }
+      ]
+    },
+    "sglang:mamba_available_tokens": {
+      "type": "gauge",
+      "description": "Number of free state slots in the mamba SSM pool (hybrid-SSM only).",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:mamba_evictable_tokens": {
+      "type": "gauge",
+      "description": "Number of evictable (radix-cached) state slots in the mamba SSM pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:mamba_usage": {
+      "type": "gauge",
+      "description": "The token usage for Mamba layers.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:mamba_used_tokens": {
+      "type": "gauge",
+      "description": "Number of actively used state slots in the mamba SSM pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:max_running_requests_under_SLO": {
+      "type": "gauge",
+      "description": "The maximum number of running requests under SLO.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 4096.0,
+            "min": 4096.0,
+            "max": 4096.0,
+            "std": 0.0,
+            "p1": 4096.0,
+            "p5": 4096.0,
+            "p10": 4096.0,
+            "p25": 4096.0,
+            "p50": 4096.0,
+            "p75": 4096.0,
+            "p90": 4096.0,
+            "p95": 4096.0,
+            "p99": 4096.0
+          }
+        }
+      ]
+    },
+    "sglang:max_total_num_tokens": {
+      "type": "gauge",
+      "description": "Maximum total number of tokens in the KV cache pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 233765.0,
+            "min": 233765.0,
+            "max": 233765.0,
+            "std": 0.0,
+            "p1": 233765.0,
+            "p5": 233765.0,
+            "p10": 233765.0,
+            "p25": 233765.0,
+            "p50": 233765.0,
+            "p75": 233765.0,
+            "p90": 233765.0,
+            "p95": 233765.0,
+            "p99": 233765.0
+          }
+        }
+      ]
+    },
+    "sglang:new_token_ratio": {
+      "type": "gauge",
+      "description": "The new token ratio.",
+      "unit": "ratio",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.7000000000000001,
+            "min": 0.7,
+            "max": 0.7,
+            "std": 1.1153511028356912e-16,
+            "p1": 0.7,
+            "p5": 0.7,
+            "p10": 0.7,
+            "p25": 0.7,
+            "p50": 0.7,
+            "p75": 0.7,
+            "p90": 0.7,
+            "p95": 0.7,
+            "p99": 0.7
+          }
+        }
+      ]
+    },
+    "sglang:num_decode_deferred_kv_release_reqs": {
+      "type": "gauge",
+      "description": "The number of failed decode requests whose KV allocations are held pending transfer drain acknowledgement or timeout.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_decode_host_receive_queue_reqs": {
+      "type": "gauge",
+      "description": "Requests in the decode transfer queue receiving into host memory or waiting for device admission.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_decode_prealloc_queue_reqs": {
+      "type": "gauge",
+      "description": "The number of requests in the decode prealloc queue.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_decode_transfer_queue_reqs": {
+      "type": "gauge",
+      "description": "The number of requests in the decode transfer queue.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_grammar_queue_reqs": {
+      "type": "gauge",
+      "description": "The number of requests in the grammar waiting queue.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_pages": {
+      "type": "gauge",
+      "description": "Number of KV cache pages.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 233765.0,
+            "min": 233765.0,
+            "max": 233765.0,
+            "std": 0.0,
+            "p1": 233765.0,
+            "p5": 233765.0,
+            "p10": 233765.0,
+            "p25": 233765.0,
+            "p50": 233765.0,
+            "p75": 233765.0,
+            "p90": 233765.0,
+            "p95": 233765.0,
+            "p99": 233765.0
+          }
+        }
+      ]
+    },
+    "sglang:num_paused_reqs": {
+      "type": "gauge",
+      "description": "The number of paused requests by async weight sync.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pid": "104",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_prefill_bootstrap_queue_reqs": {
+      "type": "gauge",
+      "description": "The number of requests in the prefill bootstrap queue.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_prefill_inflight_queue_reqs": {
+      "type": "gauge",
+      "description": "The number of requests in the prefill inflight queue.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_queue_reqs": {
+      "type": "gauge",
+      "description": "The number of requests in the waiting queue.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_requests": {
+      "type": "counter",
+      "description": "Number of requests processed.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "false",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "true",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "total": 7.0,
+            "rate": 0.3238859245569724
+          }
+        }
+      ]
+    },
+    "sglang:num_retracted_reqs": {
+      "type": "gauge",
+      "description": "The number of retracted requests.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pid": "104",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_running_reqs": {
+      "type": "gauge",
+      "description": "The number of running requests.",
+      "unit": "requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.43119266055045874,
+            "min": 0.0,
+            "max": 1.0,
+            "std": 0.4975304285699932,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          }
+        }
+      ]
+    },
+    "sglang:num_unique_running_routing_keys": {
+      "type": "gauge",
+      "description": "Number of unique routing keys in running batch.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:num_used_tokens": {
+      "type": "gauge",
+      "description": "The number of used tokens.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 577.4770642201835,
+            "min": 0.0,
+            "max": 1167.0,
+            "std": 550.193208426557,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 7.0,
+            "p50": 1054.0,
+            "p75": 1099.0,
+            "p90": 1133.4,
+            "p95": 1153.0,
+            "p99": 1164.6
+          }
+        }
+      ]
+    },
+    "sglang:page_size": {
+      "type": "gauge",
+      "description": "KV cache page size in tokens.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "std": 0.0,
+            "p1": 1.0,
+            "p5": 1.0,
+            "p10": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p90": 1.0,
+            "p95": 1.0,
+            "p99": 1.0
+          }
+        }
+      ]
+    },
+    "sglang:pending_prealloc_token_usage": {
+      "type": "gauge",
+      "description": "The token usage for pending preallocated tokens (not preallocated yet).",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:per_stage_req_latency_seconds": {
+      "type": "histogram",
+      "description": "The latency of each stage of requests.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "stage": "prefill_forward",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "count": 8,
+            "sum": 13.703677712000172,
+            "avg": 1.7129597140000214,
+            "count_rate": 0.20889065644433416,
+            "sum_rate": 0.3578212791201634,
+            "p1_estimate": 0.3413040056233565,
+            "p5_estimate": 0.342088028119177,
+            "p10_estimate": 0.3430680562389526,
+            "p25_estimate": 0.3527680831113623,
+            "p50_estimate": 0.38162530333011585,
+            "p75_estimate": 0.41184650361931635,
+            "p90_estimate": 3.6175675041417663,
+            "p95_estimate": 7.342464737940022,
+            "p99_estimate": 10.322382524978632
+          },
+          "buckets": {
+            "0.001": 0,
+            "0.0016200000000000001": 0,
+            "0.0026244000000000007": 0,
+            "0.004251528": 0,
+            "0.006887475360000002": 0,
+            "0.011157710083200004": 0,
+            "0.018075490334784006": 0,
+            "0.029282294342350097": 0,
+            "0.047437316834607154": 0,
+            "0.07684845327206359": 0,
+            "0.12449449430074302": 0,
+            "0.20168108076720373": 0,
+            "0.3267233508428701": 0,
+            "0.5292918283654495": 7,
+            "0.8574527619520282": 7,
+            "1.389073474362286": 7,
+            "2.2502990284669036": 7,
+            "3.6454844261163837": 7,
+            "5.905684770308542": 7,
+            "9.567209327899839": 7,
+            "15.49887911119774": 8,
+            "25.10818416014034": 8,
+            "40.67525833942735": 8,
+            "65.89391850987231": 8,
+            "106.74814798599316": 8,
+            "172.93199973730896": 8,
+            "280.1498395744405": 8,
+            "453.84274011059364": 8,
+            "735.2252389791618": 8,
+            "1191.064887146242": 8,
+            "+Inf": 8
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "stage": "request_process",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "count": 8,
+            "sum": 0.0007852500002627494,
+            "avg": 0.00009815625003284367,
+            "count_rate": 0.20889065644433416,
+            "sum_rate": 0.00002050392350347491,
+            "p1_estimate": 0.000029477989667262647,
+            "p5_estimate": 0.00003508437826853457,
+            "p10_estimate": 0.00004209236402012447,
+            "p25_estimate": 0.00006311632127489416,
+            "p50_estimate": 0.00009815625003284367,
+            "p75_estimate": 0.00013319617879079318,
+            "p90_estimate": 0.0001542201360455629,
+            "p95_estimate": 0.0001612281217971528,
+            "p99_estimate": 0.0001668345103984247
+          },
+          "buckets": {
+            "0.001": 8,
+            "0.0016200000000000001": 8,
+            "0.0026244000000000007": 8,
+            "0.004251528": 8,
+            "0.006887475360000002": 8,
+            "0.011157710083200004": 8,
+            "0.018075490334784006": 8,
+            "0.029282294342350097": 8,
+            "0.047437316834607154": 8,
+            "0.07684845327206359": 8,
+            "0.12449449430074302": 8,
+            "0.20168108076720373": 8,
+            "0.3267233508428701": 8,
+            "0.5292918283654495": 8,
+            "0.8574527619520282": 8,
+            "1.389073474362286": 8,
+            "2.2502990284669036": 8,
+            "3.6454844261163837": 8,
+            "5.905684770308542": 8,
+            "9.567209327899839": 8,
+            "15.49887911119774": 8,
+            "25.10818416014034": 8,
+            "40.67525833942735": 8,
+            "65.89391850987231": 8,
+            "106.74814798599316": 8,
+            "172.93199973730896": 8,
+            "280.1498395744405": 8,
+            "453.84274011059364": 8,
+            "735.2252389791618": 8,
+            "1191.064887146242": 8,
+            "+Inf": 8
+          }
+        }
+      ]
+    },
+    "sglang:prealloc_full_token_usage": {
+      "type": "gauge",
+      "description": "Share of the full-attention KV pool held by decode requests whose KV transfer is pending (preallocated, not yet running); same capacity basis as sglang:full_token_usage.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:prealloc_swa_token_usage": {
+      "type": "gauge",
+      "description": "Share of the SWA KV pool held by decode requests whose KV transfer is pending; same capacity basis as sglang:swa_token_usage.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:prefill_effective_tokens": {
+      "type": "counter",
+      "description": "Effective prefill tokens with retracted-request re-counts excluded, updated on each log interval. mode: device_hit, host_hit, storage_hit, input. Windowed prefix cache hit rate = rate(sum of *_hit) / rate(sum of all modes); per-tier rate uses a single *_hit mode in the numerator.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "device_hit",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 168.0,
+            "rate": 4.386703785331018
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "host_hit",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "input",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 8256.0,
+            "rate": 215.57515745055287
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "storage_hit",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:process_cpu_seconds": {
+      "type": "counter",
+      "description": "Total CPU time consumed by this process (user + system)",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "component": "detokenizer"
+          },
+          "stats": {
+            "total": 0.24000000000000044,
+            "rate": 0.006266719693330036
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "component": "tokenizer"
+          },
+          "stats": {
+            "total": 0.6199999999999974,
+            "rate": 0.016189025874435832
+          }
+        }
+      ]
+    },
+    "sglang:prompt_tokens": {
+      "type": "counter",
+      "description": "Number of prefill tokens processed.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "false",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "true",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "total": 7371.0,
+            "rate": 341.051878558492
+          }
+        }
+      ]
+    },
+    "sglang:prompt_tokens_histogram": {
+      "type": "histogram",
+      "description": "Histogram of prompt token length.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 8,
+            "sum": 8424.0,
+            "avg": 1053.0,
+            "count_rate": 0.20889065644433416,
+            "sum_rate": 219.96186123588387,
+            "p1_estimate": 1000.0,
+            "p5_estimate": 1000.0,
+            "p10_estimate": 1000.0,
+            "p25_estimate": 1000.0,
+            "p50_estimate": 1022.765625,
+            "p75_estimate": 1123.65625,
+            "p90_estimate": 1189.28125,
+            "p95_estimate": 1211.15625,
+            "p99_estimate": 1228.65625
+          },
+          "buckets": {
+            "100.0": 0,
+            "300.0": 0,
+            "500.0": 0,
+            "700.0": 0,
+            "1000.0": 0,
+            "1500.0": 8,
+            "2000.0": 8,
+            "3000.0": 8,
+            "4000.0": 8,
+            "5000.0": 8,
+            "6000.0": 8,
+            "7000.0": 8,
+            "8000.0": 8,
+            "9000.0": 8,
+            "10000.0": 8,
+            "12500.0": 8,
+            "15000.0": 8,
+            "17500.0": 8,
+            "20000.0": 8,
+            "22500.0": 8,
+            "25000.0": 8,
+            "27500.0": 8,
+            "30000.0": 8,
+            "35000.0": 8,
+            "40000.0": 8,
+            "60000.0": 8,
+            "80000.0": 8,
+            "100000.0": 8,
+            "200000.0": 8,
+            "300000.0": 8,
+            "400000.0": 8,
+            "600000.0": 8,
+            "800000.0": 8,
+            "1e+06": 8,
+            "1.1e+06": 8,
+            "+Inf": 8
+          }
+        }
+      ]
+    },
+    "sglang:queue_time_seconds": {
+      "type": "histogram",
+      "description": "Histogram of queueing time in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "count": 8,
+            "sum": 0.00410610499966424,
+            "avg": 0.00051326312495803,
+            "count_rate": 0.20889065644433416,
+            "sum_rate": 0.0001072158711011532,
+            "p1_estimate": 0.00020813557842486665,
+            "p5_estimate": 0.0002262778303164937,
+            "p10_estimate": 0.0002489556451810275,
+            "p25_estimate": 0.00031698908977462875,
+            "p50_estimate": 0.00043037816409729763,
+            "p75_estimate": 0.0005437672384199664,
+            "p90_estimate": 0.0008107245890793252,
+            "p95_estimate": 0.0010654802943539092,
+            "p99_estimate": 0.001269284858573577
+          },
+          "buckets": {
+            "0.0": 0,
+            "0.001": 7,
+            "0.005": 8,
+            "0.01": 8,
+            "0.05": 8,
+            "0.1": 8,
+            "0.2": 8,
+            "0.5": 8,
+            "1.0": 8,
+            "2.0": 8,
+            "3.0": 8,
+            "4.0": 8,
+            "5.0": 8,
+            "10.0": 8,
+            "15.0": 8,
+            "20.0": 8,
+            "30.0": 8,
+            "40.0": 8,
+            "50.0": 8,
+            "60.0": 8,
+            "70.0": 8,
+            "80.0": 8,
+            "90.0": 8,
+            "100.0": 8,
+            "200.0": 8,
+            "300.0": 8,
+            "400.0": 8,
+            "500.0": 8,
+            "600.0": 8,
+            "700.0": 8,
+            "800.0": 8,
+            "900.0": 8,
+            "1000.0": 8,
+            "1200.0": 8,
+            "1400.0": 8,
+            "1600.0": 8,
+            "1800.0": 8,
+            "2000.0": 8,
+            "2500.0": 8,
+            "3000.0": 8,
+            "+Inf": 8
+          }
+        }
+      ]
+    },
+    "sglang:realtime_tokens": {
+      "type": "counter",
+      "description": "Total number of tokens processed (updated on each log interval). mode: prefill_compute, prefill_cache, decode.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "decode",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 1016.0,
+            "rate": 26.52911336843044
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "prefill_cache",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 144.0,
+            "rate": 6.766955180868187
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "mode": "prefill_compute",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 8256.0,
+            "rate": 215.57515745055287
+          }
+        }
+      ]
+    },
+    "sglang:request_time_per_output_token_seconds": {
+      "type": "histogram",
+      "description": "Per-request TPOT in seconds: (finished_time - first_token_time) / (completion_tokens - 1).",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "false",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 0
+          },
+          "buckets": {
+            "0.002": 0,
+            "0.004": 0,
+            "0.006": 0,
+            "0.008": 0,
+            "0.01": 0,
+            "0.015": 0,
+            "0.02": 0,
+            "0.025": 0,
+            "0.03": 0,
+            "0.035": 0,
+            "0.04": 0,
+            "0.06": 0,
+            "0.08": 0,
+            "0.1": 0,
+            "0.2": 0,
+            "0.4": 0,
+            "0.6": 0,
+            "0.8": 0,
+            "1.0": 0,
+            "2.0": 0,
+            "4.0": 0,
+            "6.0": 0,
+            "8.0": 0,
+            "+Inf": 0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "true",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 7,
+            "sum": 0.133935322984251,
+            "avg": 0.019133617569178717,
+            "count_rate": 0.3238859245569724,
+            "sum_rate": 0.00619710941651298,
+            "p1_estimate": 0.01913363318338512,
+            "p5_estimate": 0.01913363318338512,
+            "p10_estimate": 0.01913363318338512,
+            "p25_estimate": 0.01913363318338512,
+            "p50_estimate": 0.01913363318338512,
+            "p75_estimate": 0.01913363318338512,
+            "p90_estimate": 0.01913363318338512,
+            "p95_estimate": 0.01913363318338512,
+            "p99_estimate": 0.01913363318338512
+          },
+          "buckets": {
+            "0.002": 0,
+            "0.004": 0,
+            "0.006": 0,
+            "0.008": 0,
+            "0.01": 0,
+            "0.015": 0,
+            "0.02": 7,
+            "0.025": 7,
+            "0.03": 7,
+            "0.035": 7,
+            "0.04": 7,
+            "0.06": 7,
+            "0.08": 7,
+            "0.1": 7,
+            "0.2": 7,
+            "0.4": 7,
+            "0.6": 7,
+            "0.8": 7,
+            "1.0": 7,
+            "2.0": 7,
+            "4.0": 7,
+            "6.0": 7,
+            "8.0": 7,
+            "+Inf": 7
+          }
+        }
+      ]
+    },
+    "sglang:routing_key_all_req_count": {
+      "type": "gauge",
+      "description": "Distribution of routing keys by running+waiting request count (gt < count <= le).",
+      "unit": "count",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "0",
+            "le": "1",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "1",
+            "le": "2",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "10",
+            "le": "20",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "100",
+            "le": "200",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "2",
+            "le": "3",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "20",
+            "le": "50",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "200",
+            "le": "+Inf",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "3",
+            "le": "5",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "5",
+            "le": "7",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "50",
+            "le": "100",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "7",
+            "le": "10",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:routing_key_running_req_count": {
+      "type": "gauge",
+      "description": "Distribution of routing keys by running request count (gt < count <= le).",
+      "unit": "count",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "0",
+            "le": "1",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "1",
+            "le": "2",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "10",
+            "le": "20",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "100",
+            "le": "200",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "2",
+            "le": "3",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "20",
+            "le": "50",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "200",
+            "le": "+Inf",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "3",
+            "le": "5",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "5",
+            "le": "7",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "50",
+            "le": "100",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "gt": "7",
+            "le": "10",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:routing_keys_active": {
+      "type": "gauge",
+      "description": "Number of unique routing keys with active requests",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:scheduler_idle_seconds": {
+      "type": "counter",
+      "description": "Total wall time while the scheduler has no runnable or queued work.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 4.7035462960000025,
+            "rate": 0.12281585917346963
+          }
+        }
+      ]
+    },
+    "sglang:scheduler_iterations": {
+      "type": "counter",
+      "description": "Cumulative number of scheduler loop iterations.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 27242.0,
+            "rate": 711.324907857069
+          }
+        }
+      ]
+    },
+    "sglang:scheduler_process_cpu_seconds": {
+      "type": "counter",
+      "description": "Total CPU time consumed by the scheduler process across all threads.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 29.418106132,
+            "rate": 0.7681459376578215
+          }
+        }
+      ]
+    },
+    "sglang:scheduler_stage_seconds": {
+      "type": "counter",
+      "description": "Total scheduler-loop wall time exclusively attributed to each stage. forward_overlap (full, partial, none): full=both endpoints active, partial=one, none=no observed overlap (including unavailable timing). Not exact overlapped/exposed seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "get_next_batch_to_run",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.7211312650000001,
+            "rate": 0.018829697916047893
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "idle",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 2.5284950010000014,
+            "rate": 0.06602237257188846
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "other",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.6606067149999992,
+            "rate": 0.017249321293485626
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "process_batch_result",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 20.047902105000002,
+            "rate": 0.52347742888065
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "process_input_requests",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.11434908999999976,
+            "rate": 0.0029858070592390248
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "process_queue",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.0,
+            "rate": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "recv_requests",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.656086879000001,
+            "rate": 0.017131302354853082
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "run_batch",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 12.579193168999995,
+            "rate": 0.32845948982656165
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "category": "sanity_check_cache",
+            "engine_type": "unified",
+            "forward_overlap": "none",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "total": 0.5488357359999996,
+            "rate": 0.01433083214664365
+          }
+        }
+      ]
+    },
+    "sglang:spec_accept_length": {
+      "type": "gauge",
+      "description": "Mean acceptance length of speculative decoding (accepted drafts + bonus token per forward).",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:spec_accept_rate": {
+      "type": "gauge",
+      "description": "Speculative acceptance rate (`accepted drafts / proposed drafts` in batch).",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:spec_block_accept_length": {
+      "type": "gauge",
+      "description": "Mean uncapped full-block accept length per verify step (accept + cap-trimmed drafts; exact only in DSpark cap-accept mode).",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:spec_cap_length": {
+      "type": "gauge",
+      "description": "Mean DSpark confidence-scheduled verify window per verify step, incl the bonus slot (0 when no cap is scheduled).",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:spec_num_draft_tokens": {
+      "type": "gauge",
+      "description": "Currently active speculative_num_draft_tokens (decouples from steps under topk>1).",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:spec_num_steps": {
+      "type": "gauge",
+      "description": "Currently active speculative_num_steps.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:startup_available_gpu_memory_gb": {
+      "type": "gauge",
+      "description": "Available GPU memory in GB at startup.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 1.9986572265625,
+            "min": 1.9986572265625,
+            "max": 1.9986572265625,
+            "std": 0.0,
+            "p1": 1.9986572265625,
+            "p5": 1.9986572265625,
+            "p10": 1.9986572265625,
+            "p25": 1.9986572265625,
+            "p50": 1.9986572265625,
+            "p75": 1.9986572265625,
+            "p90": 1.9986572265625,
+            "p95": 1.9986572265625,
+            "p99": 1.9986572265625
+          }
+        }
+      ]
+    },
+    "sglang:startup_cuda_graph_time_seconds": {
+      "type": "gauge",
+      "description": "CUDA graph capture duration by phase in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "decode"
+          },
+          "stats": {
+            "avg": 2.342551806999836,
+            "min": 2.342551806999836,
+            "max": 2.342551806999836,
+            "std": 0.0,
+            "p1": 2.342551806999836,
+            "p5": 2.342551806999836,
+            "p10": 2.342551806999836,
+            "p25": 2.342551806999836,
+            "p50": 2.342551806999836,
+            "p75": 2.342551806999836,
+            "p90": 2.342551806999836,
+            "p95": 2.342551806999836,
+            "p99": 2.342551806999836
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "draft_decode"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "draft_extend"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "draft_prefill"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "prefill"
+          },
+          "stats": {
+            "avg": 257.18010687300006,
+            "min": 257.1801068730001,
+            "max": 257.1801068730001,
+            "std": 5.710597646518739e-14,
+            "p1": 257.1801068730001,
+            "p5": 257.1801068730001,
+            "p10": 257.1801068730001,
+            "p25": 257.1801068730001,
+            "p50": 257.1801068730001,
+            "p75": 257.1801068730001,
+            "p90": 257.1801068730001,
+            "p95": 257.1801068730001,
+            "p99": 257.1801068730001
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "target_verify"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:startup_time_seconds": {
+      "type": "gauge",
+      "description": "Engine startup duration by phase in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "kv_cache_allocation"
+          },
+          "stats": {
+            "avg": 0.5287866119997489,
+            "min": 0.5287866119997489,
+            "max": 0.5287866119997489,
+            "std": 0.0,
+            "p1": 0.5287866119997489,
+            "p5": 0.5287866119997489,
+            "p10": 0.5287866119997489,
+            "p25": 0.5287866119997489,
+            "p50": 0.5287866119997489,
+            "p75": 0.5287866119997489,
+            "p90": 0.5287866119997489,
+            "p95": 0.5287866119997489,
+            "p99": 0.5287866119997489
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "load_weight"
+          },
+          "stats": {
+            "avg": 49.79092472699995,
+            "min": 49.79092472699995,
+            "max": 49.79092472699995,
+            "std": 0.0,
+            "p1": 49.79092472699995,
+            "p5": 49.79092472699995,
+            "p10": 49.79092472699995,
+            "p25": 49.79092472699995,
+            "p50": 49.79092472699995,
+            "p75": 49.79092472699995,
+            "p90": 49.79092472699995,
+            "p95": 49.79092472699995,
+            "p99": 49.79092472699995
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "scheduler_e2e"
+          },
+          "stats": {
+            "avg": 323.81451405,
+            "min": 323.81451405000007,
+            "max": 323.81451405000007,
+            "std": 5.710597646518739e-14,
+            "p1": 323.81451405000007,
+            "p5": 323.81451405000007,
+            "p10": 323.81451405000007,
+            "p25": 323.81451405000007,
+            "p50": 323.81451405000007,
+            "p75": 323.81451405000007,
+            "p90": 323.81451405000007,
+            "p95": 323.81451405000007,
+            "p99": 323.81451405000007
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "phase": "tokenizer_e2e"
+          },
+          "stats": {
+            "avg": 334.74385372699993,
+            "min": 334.743853727,
+            "max": 334.743853727,
+            "std": 5.710597646518739e-14,
+            "p1": 334.743853727,
+            "p5": 334.743853727,
+            "p10": 334.743853727,
+            "p25": 334.743853727,
+            "p50": 334.743853727,
+            "p75": 334.743853727,
+            "p90": 334.743853727,
+            "p95": 334.743853727,
+            "p99": 334.743853727
+          }
+        }
+      ]
+    },
+    "sglang:swa_available_tokens": {
+      "type": "gauge",
+      "description": "Number of free token slots in the SWA pool (hybrid-SWA only).",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:swa_evictable_tokens": {
+      "type": "gauge",
+      "description": "Number of evictable (radix-cached) token slots in the SWA pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:swa_token_usage": {
+      "type": "gauge",
+      "description": "The token usage for SWA layers.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:swa_used_tokens": {
+      "type": "gauge",
+      "description": "Number of actively used token slots in the SWA pool.",
+      "unit": "tokens",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:time_to_first_token_seconds": {
+      "type": "histogram",
+      "description": "Histogram of time to first token in seconds.",
+      "unit": "seconds",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "false",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 0
+          },
+          "buckets": {
+            "0.1": 0,
+            "0.2": 0,
+            "0.4": 0,
+            "0.6": 0,
+            "0.8": 0,
+            "1.0": 0,
+            "2.0": 0,
+            "4.0": 0,
+            "6.0": 0,
+            "8.0": 0,
+            "10.0": 0,
+            "20.0": 0,
+            "40.0": 0,
+            "60.0": 0,
+            "80.0": 0,
+            "100.0": 0,
+            "200.0": 0,
+            "400.0": 0,
+            "+Inf": 0
+          }
+        },
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "is_streaming": "true",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 7,
+            "sum": 2.6728931480001847,
+            "avg": 0.3818418782857407,
+            "count_rate": 0.2923109454702538,
+            "sum_rate": 0.11161656046184244,
+            "p1_estimate": 0.3693925584871865,
+            "p5_estimate": 0.3704088294911501,
+            "p10_estimate": 0.37167916824610464,
+            "p25_estimate": 0.37549018451096816,
+            "p50_estimate": 0.3818418782857407,
+            "p75_estimate": 0.3881935720605132,
+            "p90_estimate": 0.3920045883253767,
+            "p95_estimate": 0.39327492708033124,
+            "p99_estimate": 0.39429119808429486
+          },
+          "buckets": {
+            "0.1": 0,
+            "0.2": 0,
+            "0.4": 7,
+            "0.6": 7,
+            "0.8": 7,
+            "1.0": 7,
+            "2.0": 7,
+            "4.0": 7,
+            "6.0": 7,
+            "8.0": 7,
+            "10.0": 7,
+            "20.0": 7,
+            "40.0": 7,
+            "60.0": 7,
+            "80.0": 7,
+            "100.0": 7,
+            "200.0": 7,
+            "400.0": 7,
+            "+Inf": 7
+          }
+        }
+      ]
+    },
+    "sglang:token_usage": {
+      "type": "gauge",
+      "description": "The token usage.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          }
+        }
+      ]
+    },
+    "sglang:uncached_prompt_tokens_histogram": {
+      "type": "histogram",
+      "description": "Histogram of uncached (compute) prompt token length.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+          },
+          "stats": {
+            "count": 8,
+            "sum": 8256.0,
+            "avg": 1032.0,
+            "count_rate": 0.20889065644433416,
+            "sum_rate": 215.57515745055287,
+            "p1_estimate": 1010.1716136647713,
+            "p5_estimate": 1011.9535227533614,
+            "p10_estimate": 1014.180909114099,
+            "p25_estimate": 1020.8630681963118,
+            "p50_estimate": 1032.0,
+            "p75_estimate": 1043.1369318036882,
+            "p90_estimate": 1049.819090885901,
+            "p95_estimate": 1052.0464772466385,
+            "p99_estimate": 1053.8283863352285
+          },
+          "buckets": {
+            "100.0": 0,
+            "300.0": 0,
+            "500.0": 0,
+            "700.0": 0,
+            "1000.0": 0,
+            "1500.0": 8,
+            "2000.0": 8,
+            "3000.0": 8,
+            "4000.0": 8,
+            "5000.0": 8,
+            "6000.0": 8,
+            "7000.0": 8,
+            "8000.0": 8,
+            "9000.0": 8,
+            "10000.0": 8,
+            "12500.0": 8,
+            "15000.0": 8,
+            "17500.0": 8,
+            "20000.0": 8,
+            "22500.0": 8,
+            "25000.0": 8,
+            "27500.0": 8,
+            "30000.0": 8,
+            "35000.0": 8,
+            "40000.0": 8,
+            "60000.0": 8,
+            "80000.0": 8,
+            "100000.0": 8,
+            "200000.0": 8,
+            "300000.0": 8,
+            "400000.0": 8,
+            "600000.0": 8,
+            "800000.0": 8,
+            "1e+06": 8,
+            "1.1e+06": 8,
+            "+Inf": 8
+          }
+        }
+      ]
+    },
+    "sglang:utilization": {
+      "type": "gauge",
+      "description": "The utilization.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 0.00010527164564220184,
+            "min": 0.0,
+            "max": 0.000244140625,
+            "std": 0.000121467389787596,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.000244140625,
+            "p90": 0.000244140625,
+            "p95": 0.000244140625,
+            "p99": 0.000244140625
+          }
+        }
+      ]
+    },
+    "sglang:weight_memory_usage_gb": {
+      "type": "gauge",
+      "description": "Memory used by model weights in GB.",
+      "series": [
+        {
+          "endpoint_url": "http://localhost:8000/metrics",
+          "labels": {
+            "engine_type": "unified",
+            "model_name": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+            "moe_ep_rank": "0",
+            "pp_rank": "0",
+            "tp_rank": "0"
+          },
+          "stats": {
+            "avg": 5.3828125,
+            "min": 5.3828125,
+            "max": 5.3828125,
+            "std": 0.0,
+            "p1": 5.3828125,
+            "p5": 5.3828125,
+            "p10": 5.3828125,
+            "p25": 5.3828125,
+            "p50": 5.3828125,
+            "p75": 5.3828125,
+            "p90": 5.3828125,
+            "p95": 5.3828125,
+            "p99": 5.3828125
+          }
+        }
+      ]
+    }
+  },
+  "input_config": {
+    "models": {
+      "items": [
+        {
+          "name": "Qwen/Qwen2.5-7B-Instruct-AWQ"
+        }
+      ]
+    },
+    "endpoint": {
+      "urls": [
+        "http://localhost:8000"
+      ],
+      "type": "chat",
+      "streaming": true,
+      "extra": {
+        "ignore_eos": true
+      }
+    },
+    "datasets": [
+      {
+        "name": "main",
+        "type": "synthetic",
+        "entries": 8,
+        "random_seed": 1234,
+        "prompts": {
+          "isl": {
+            "mean": 1024.0,
+            "stddev": 0.0
+          },
+          "osl": {
+            "mean": 128.0,
+            "stddev": 0.0
+          }
+        }
+      }
+    ],
+    "phases": [
+      {
+        "name": "profiling",
+        "kind": "profiling",
+        "type": "concurrency",
+        "requests": 8,
+        "concurrency": 1
+      }
+    ],
+    "artifacts": {
+      "dir": "/home/ubuntu/hf-cache/results/lab02/aiperf/sglang-awq-c1",
+      "auto_plot": false,
+      "plot_required": false
+    },
+    "tokenizer": {},
+    "gpu_telemetry": {
+      "enabled": true
+    },
+    "server_metrics": {
+      "enabled": true,
+      "urls": [],
+      "formats": [
+        "json",
+        "csv"
+      ]
+    },
+    "network_latency": {
+      "enabled": false
+    },
+    "otel": {},
+    "mlflow": {},
+    "wandb": {},
+    "runtime": {
+      "ui": "none"
+    }
+  }
+}

@@ -28,7 +28,9 @@ All resources carry the tags `project=gpu-kitchen-labs`, `lab=<lab id>` and `man
 
 Options: `-var use_spot=false` (on-demand if spot capacity is short), `-var availability_zone=us-east-1a`, `-var lab=lab-02`, `-var auto_shutdown_minutes=180`.
 
-## Session flow: eks-gpu (labs 03-07)
+## Session flow: eks-gpu (planned, labs 03-07)
+
+The `eks-gpu/` stack is not in this repository yet. The table is the planned flow; the `--pre-destroy` mode of `verify-clean.sh` it relies on already exists.
 
 | Step | Command | Why |
 | ---- | ------- | --- |

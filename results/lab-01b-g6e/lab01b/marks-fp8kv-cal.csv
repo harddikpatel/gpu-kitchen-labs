@@ -1,0 +1,16 @@
+t,label
+1798539930,start fp8kv-cal-c1
+1798539960,end fp8kv-cal-c1
+1798539975,start fp8kv-cal-c4
+1798540002,end fp8kv-cal-c4
+1798540017,start fp8kv-cal-c16
+1798540049,end fp8kv-cal-c16
+1798540064,start fp8kv-cal-c64
+1798540100,end fp8kv-cal-c64
+1798540115,start fp8kv-cal-c128
+1798540164,end fp8kv-cal-c128
+1798540179,start fp8kv-cal-c256
+1798540255,end fp8kv-cal-c256
+1798540270,start quality
+1798540281,start gsm8k
+1798540386,end gsm8k

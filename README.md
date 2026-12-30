@@ -124,3 +124,4 @@ Never commit `*.tfstate` or `*.tfplan`.
 | [Why AI Types One Word at a Time](https://harddikpatel.medium.com/why-ai-types-one-word-at-a-time-dddca55632bc) | Prefill, decode, KV cache, TTFT |
 | [How Many People Can One GPU Serve?](https://harddikpatel.medium.com/how-many-people-can-one-gpu-serve-9f049b75ac3d) | GPU memory maths, checked against vLLM |
 | [Smaller Jars, Faster Answers](https://harddikpatel.medium.com/smaller-jars-faster-answers-quantization-on-one-gpu-f07033ca7d54) | Weight and KV cache quantization |
+| [What Happens When 128 People Ask One GPU at Once](https://harddikpatel.medium.com/what-happens-when-128-people-ask-one-gpu-at-once-be90ffcfeaef) | Lab 1 load test: cost per 1M words, queue vs GPU use, FP8 KV cache fix |

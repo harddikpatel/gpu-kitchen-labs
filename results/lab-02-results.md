@@ -50,6 +50,16 @@ Same model, GPU and load on two serving engines, plus the follow-up checks on th
 
 SGLang's c=1 TTFT p95 (8.2 s bf16, 7.4 s AWQ) comes from the first request after start; the c=1 tok/s for SGLang is lower for the same reason. ITL at c=1 is identical on both engines, as expected for a bandwidth-bound decode.
 
+### Requests in the batch (bf16, sampler)
+
+| c | vLLM running max / avg | SGLang running max / avg | vLLM waiting avg | SGLang waiting avg |
+| - | ---------------------- | ------------------------ | ---------------- | ------------------ |
+| 16 | 16 / 13.1 | 16 / 10.3 | 0.4 | 0.7 |
+| 64 | 64 / 49.4 | 57 / 32.5 | 6.0 | 14.8 |
+| 128 | 65 / 54.0 | 57 / 35.9 | 58.7 | 69.6 |
+
+One ramp request needs 1,024 + 128 = 1,152 tokens, so 64 requests need 73,728, more than either pool. SGLang's smaller pool (66,853 tokens, about 58 requests) capped its batch at 57. A smaller batch gives a lower ITL and leaves more requests waiting, so most of the TTFT and ITL gap at c=64 and c=128 comes from batch size, not from per-step speed. At c=16, where both engines run all 16 requests, ITL p50 is 81.0 vs 71.6 ms (12%). Scheduler defaults also differ (vLLM V1 batches chunked prefill with decodes; SGLang `--enable-mixed-chunk` is off), and this data can't separate that effect. From `samples-*-bf16.csv` between the `marks-*-bf16.csv` start and end marks.
+
 ## Prefix caching (bf16)
 
 | Engine | Cache | c=16 tok/s | c=16 TTFT p50 (ms) | c=64 tok/s | c=64 TTFT p50 / p95 (ms) |
@@ -108,7 +118,7 @@ All values in USD. SGLang's c=1 cost is high because of the slow first request a
 
 ## Answers to the lab questions
 
-1. **Latency and throughput:** throughput is within 5% on bf16 (SGLang 275 vs vLLM 263 tok/s at c=64). On AWQ, SGLang is 7% ahead at c=64 and 18% ahead at c=128. Under load, SGLang gives the lower ITL (131 vs 208 ms at c=64 bf16) and vLLM the lower TTFT (3.1 vs 9.0 s p50). vLLM gives the lower TTFT p95 at every concurrency.
+1. **Latency and throughput:** throughput is within 5% on bf16 (SGLang 275 vs vLLM 263 tok/s at c=64). On AWQ, SGLang is 7% ahead at c=64 and 18% ahead at c=128. Under load, SGLang gives the lower ITL (131 vs 208 ms at c=64 bf16) and vLLM the lower TTFT (3.1 vs 9.0 s p50). Most of that gap comes from batch size: SGLang ran at most 57 requests at once against vLLM's 64 (see Requests in the batch). vLLM gives the lower TTFT p95 at every concurrency.
 2. **Prefix caching:** at c=64 with a 2,000-token shared prompt, both engines give about 5x the throughput (vLLM 133 to 675, SGLang 130 to 702 tok/s) and cut TTFT p50 from 33 to 40 s to under 0.8 s.
 3. **Quality:** GSM8K 71.6% (vLLM) vs 72.8% (SGLang), within one standard error; own prompts 22/23 on both.
 4. **FP8 KV on SGLang:** no; GSM8K 1.2%. Keeping layer 0 in BF16 fixes it (72.0% on vLLM).

@@ -80,6 +80,32 @@ Lab 01b ruled out clipping, the scales, the attention kernel, FP8 queries, torch
 
 Layer 0 alone causes the collapse. Its keys are not the largest (calibrated `k_scale` 0.3848, below layer 27), so the failure is not range but resolution: one per-tensor scale cannot represent layer 0's key distribution in FP8. The layer-skip test came from a reader's pointer to a paper that keeps the first layer's keys at higher precision on Qwen2.5-7B.
 
+## Cost per 1M output tokens
+
+Output tokens only, from the ramp and prefix tables above. On-demand is 0.8048 USD/h, the rate labs 01 and 01b use; spot is the 0.635 USD/h this session paid.
+
+| Model | c | vLLM on-demand | SGLang on-demand | vLLM spot | SGLang spot |
+| ----- | - | -------------- | ---------------- | --------- | ----------- |
+| bf16 | 1 | 13.15 | 15.97 | 10.38 | 12.60 |
+| bf16 | 4 | 3.61 | 3.66 | 2.84 | 2.89 |
+| bf16 | 16 | 1.23 | 1.24 | 0.97 | 0.98 |
+| bf16 | 64 | 0.85 | 0.81 | 0.67 | 0.64 |
+| bf16 | 128 | 0.85 | 0.81 | 0.67 | 0.64 |
+| AWQ | 1 | 4.86 | 7.21 | 3.83 | 5.69 |
+| AWQ | 4 | 1.51 | 1.59 | 1.19 | 1.25 |
+| AWQ | 16 | 0.78 | 0.79 | 0.61 | 0.62 |
+| AWQ | 64 | 0.56 | 0.53 | 0.45 | 0.42 |
+| AWQ | 128 | 0.89 | 0.76 | 0.70 | 0.60 |
+
+| Prefix test (bf16) | c | vLLM on-demand | SGLang on-demand |
+| ------------------ | - | -------------- | ---------------- |
+| Cache on | 16 | 1.02 | 1.03 |
+| Cache off | 16 | 1.94 | 2.13 |
+| Cache on | 64 | 0.33 | 0.32 |
+| Cache off | 64 | 1.68 | 1.72 |
+
+All values in USD. SGLang's c=1 cost is high because of the slow first request after start (see the ramp note). From c=16 up, the two engines are within 6% of each other, except AWQ at c=128, where SGLang is 15% cheaper. The cheapest point on the L4 is the prefix test with the cache on: 0.32 to 0.33 USD on-demand, about 5x cheaper than with the cache off.
+
 ## Answers to the lab questions
 
 1. **Latency and throughput:** throughput is within 5% on bf16 (SGLang 275 vs vLLM 263 tok/s at c=64). On AWQ, SGLang is 7% ahead at c=64 and 18% ahead at c=128. Under load, SGLang gives the lower ITL (131 vs 208 ms at c=64 bf16) and vLLM the lower TTFT (3.1 vs 9.0 s p50). vLLM gives the lower TTFT p95 at every concurrency.

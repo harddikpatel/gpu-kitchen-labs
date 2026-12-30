@@ -6,3 +6,4 @@ crash.log
 .terraform.tfstate.lock.info
 .DS_Store
 *.log
+profile_export.jsonl

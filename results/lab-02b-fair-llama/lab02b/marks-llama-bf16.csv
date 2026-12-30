@@ -1,0 +1,14 @@
+t,label
+1798642747,start llama-bf16-c1
+1798642821,end llama-bf16-c1
+1798642836,start llama-bf16-c4
+1798642897,end llama-bf16-c4
+1798642912,start llama-bf16-c16
+1798642998,end llama-bf16-c16
+1798643013,start llama-bf16-c64
+1798643219,end llama-bf16-c64
+1798643234,start llama-bf16-c128
+1798643644,end llama-bf16-c128
+1798643659,start quality
+1798643688,start gsm8k
+1798643903,end gsm8k

@@ -11,19 +11,20 @@ The labs back the blog series **The GPU Kitchen** (links at the end).
 | 01 | `g6.xlarge`, L4 24 GB | vLLM v0.35.0 | Does the KV cache memory model match the engine? Where does one L4 saturate, and what does 1M tokens cost? | [lab-01-results.md](results/lab-01-results.md) |
 | 01 run 2 | `g6.xlarge`, L4 24 GB, spot | vLLM v0.35.0 | Load to c=128, quality gate (GSM8K, own prompts), AWQ and FP8 KV cache | [lab-01-results.md](results/lab-01-results.md#run-2-load-up-to-128-quality-check-fp8-kv-cache) |
 | 01b | `g6e.xlarge`, L40S 48 GB | vLLM v0.35.0 and v0.36.0 | Same kit on 2.9x the memory bandwidth; FP8 weights; root cause of the FP8 KV collapse | [lab-01b-results.md](results/lab-01b-results.md) |
-| 02 | `g6.xlarge`, L4 24 GB, spot | vLLM v0.35.0 vs SGLang v1.0.1 | Engine comparison under equal KV budgets: latency, throughput, prefix caching, quality, FP8 KV | [lab-02-results.md](results/lab-02-results.md) |
+| 02 | `g6.xlarge`, L4 24 GB, spot | vLLM v0.35.0 vs SGLang v1.0.1 | Engine comparison at default settings (KV pools 71,680 vs 66,853 tokens): latency, throughput, prefix caching, quality, FP8 KV | [lab-02-results.md](results/lab-02-results.md) |
+| 02b | `g6.xlarge`, L4 24 GB, on-demand | vLLM v0.35.0 vs SGLang v1.0.1; Llama 3.1 8B | Engine gap at an equal batch cap and an equal KV pool; a model with 2.3x the KV per token; FP8 KV on a second model | [lab-02b-results.md](results/lab-02b-results.md) |
 
 ## Key findings
 
 | Topic | Finding | Source |
 | ----- | ------- | ------ |
-| KV cache sizing | 57,344 bytes per token (`2 x layers x kv_heads x head_dim x bytes`) matched vLLM exactly on both GPUs. L4: 71,680 tokens. L40S: 447,488 tokens (6.2x for 2x the memory, because the weights are a fixed 14.3 GiB) | Lab 01, 01b |
+| KV cache sizing | 57,344 bytes per token (`2 x layers x kv_heads x head_dim x bytes`) matched vLLM exactly on both GPUs. L4: 71,680 tokens. L40S: 447,488 tokens (6.2x for 2x the memory, because the weights are a fixed 14.3 GiB). Llama 3.1 8B: 131,072 bytes per token, 26,112 tokens on L4, about 22 requests at once, throughput flat at 165 tok/s from c=16 | Lab 01, 01b, 02b |
 | Decode is bandwidth bound | TPOT at c=1 sits near weight bytes / memory bandwidth: bf16 56.8 ms on L4, 20.5 ms on L40S; AWQ 19.1 ms and 7.8 ms | Lab 01, 01b |
 | Saturation | bf16 on L4 peaks at about 264 to 276 tok/s at c=64; c=128 only adds queueing. L40S peaks at c=128 (1,581 tok/s) | Lab 01, 02, 01b |
 | Cost per 1M output tokens | bf16 at c=64: 0.80 USD on L4 vs 0.44 USD on L40S (on-demand). Lowest measured: FP8 weights on L40S at c=128, 0.25 USD | Lab 01, 01b |
 | Weight quantization | AWQ: 3.3x the KV pool on L4, 2.7x faster at c=1, GSM8K within about 3 points of bf16. FP8 weights on L40S: GSM8K 71.2% vs 72.4% bf16 | Lab 01, 01b |
-| FP8 KV cache | GSM8K collapses to 0.4% to 2.4% on Qwen2.5-7B, with or without calibrated scales, on vLLM v0.35 and v0.36 and on SGLang v1.0.1. Clipping, attention kernels, CUDA graphs and the engine are ruled out. Keeping layer 0 in BF16 (`--kv-cache-dtype-skip-layers 0`) restores GSM8K to 72.0% with 1.57x the BF16 KV pool | Lab 01, 01b, 02 |
-| vLLM vs SGLang (L4, bf16) | Throughput within 5%. SGLang: lower ITL under load (131 vs 208 ms at c=64), higher TTFT (9.0 vs 3.1 s p50). Prefix caching: about 5x throughput on both. GSM8K equal within error | Lab 02 |
+| FP8 KV cache | GSM8K collapses to 0.4% to 2.4% on Qwen2.5-7B, with or without calibrated scales, on vLLM v0.35 and v0.36 and on SGLang v1.0.1. Clipping, attention kernels, CUDA graphs and the engine are ruled out. Keeping layer 0 in BF16 (`--kv-cache-dtype-skip-layers 0`) restores GSM8K to 72.0% with 1.57x the BF16 KV pool. Llama 3.1 8B with FP8 KV keeps its score (84.0% vs 82.4% BF16), so the collapse is specific to Qwen2.5-7B | Lab 01, 01b, 02, 02b |
+| vLLM vs SGLang (L4, bf16) | Throughput within 5%. SGLang: lower ITL under load (131 vs 208 ms at c=64), higher TTFT (9.0 vs 3.1 s p50). The gap follows the average batch: SGLang keeps fewer requests running (33 vs 49 at c=64), and still does with an equal cap of 48 or an equal KV pool. Prefix caching: about 5x throughput on both. GSM8K equal within error | Lab 02, 02b |
 | Quality gate | Every speed or memory change is checked with GSM8K (250 questions) and 30 own prompts. The FP8 KV result passed every speed test and failed every quality test | All |
 
 ## Architecture
@@ -60,7 +61,7 @@ laptop --(AWS SSM: commands, port forward)--> EC2 GPU instance (default VPC)
 
 1. One-time setup (GPU quotas, Session Manager plugin, Terraform): [SETUP.md](SETUP.md).
 2. Stack and session flow: [infra/README.md](infra/README.md).
-3. Lab guides: [lab 01](labs/lab-01-ec2-vllm.md), [lab 01 run 2](labs/lab-01-run2/README.md), [lab 01b](labs/lab-01b-g6e/README.md), [lab 02](labs/lab-02-sglang/README.md).
+3. Lab guides: [lab 01](labs/lab-01-ec2-vllm.md), [lab 01 run 2](labs/lab-01-run2/README.md), [lab 01b](labs/lab-01b-g6e/README.md), [lab 02](labs/lab-02-sglang/README.md), [lab 02b](labs/lab-02b-fair-llama/README.md).
 
 ```bash
 cd infra/ec2-gpu-box
@@ -103,6 +104,7 @@ terraform destroy -var lab=lab-02 -var root_volume_gb=200 -var availability_zone
 | 01 run 2 | about 1.7 h, spot | about 1.1 USD |
 | 01b | about 2.1 h, on-demand | about 3.9 USD |
 | 02 | about 3.4 h, spot | about 2.2 USD |
+| 02b | about 1.75 h, on-demand | about 1.45 USD |
 
 ## Repository layout
 
@@ -115,6 +117,31 @@ SETUP.md               One-time account and tool setup
 ```
 
 Never commit `*.tfstate` or `*.tfplan`.
+
+## Scripts
+
+The instance has no inbound port and no SSH key, so every lab drives it through SSM. Each lab folder carries the same small set of scripts, copied and adjusted per lab, so a kit can be read and run on its own.
+
+Same in every lab folder:
+
+| Script | Runs on | What it does | Why it exists |
+| ------ | ------- | ------------ | ------------- |
+| `ssm.sh <timeout> <commands>` | laptop | Runs shell commands on the instance with `AWS-RunShellScript` and prints the output | One way in without SSH; finds the instance from Terraform output or its Name tag, and stops unless exactly one is running |
+| `push.sh` | laptop | Copies the run kit to `/home/ubuntu/<lab>` on the instance | Send-command has no file copy, so the kit goes over as base64 text |
+| `phase.sh <phase>` | laptop | Runs one `run-<phase>.sh` on the instance and waits for it | A lab runs in phases of 10 to 30 min; a failed phase can be rerun alone |
+| `lib.sh` | instance | Shared functions: start vLLM or SGLang, wait until ready, sampler, `bench`, `ramp`, `prefix`, `quality` | Every phase uses the same image digests, load steps and checks |
+| `run-*.sh` | instance | One phase each: start an engine with one setting, run the load steps and quality checks | One file per question keeps each run easy to repeat |
+| `fetch.sh <local-dir>` | laptop | Copies the results folder off the instance in 20 KB base64 chunks | `get-command-invocation` returns at most 24,000 characters |
+
+Shared and lab-specific:
+
+| Script | What it does |
+| ------ | ------------ |
+| `infra/verify-clean.sh` | Read-only check after `terraform destroy`: lists anything left in AWS, exit 1 if something is found |
+| `labs/lab-01-run2/quality.py` | 30 own prompts at temperature 0, answers scored with a fixed check; used by all later labs |
+| `labs/lab-01-run2/panel.sh`, `mask.sh`, `mask.js` | Recording helpers: live queue and GPU panel, and masking of account IDs, resource IDs and IPs |
+| `labs/lab-01b-g6e/calib.py` | Computes FP8 KV cache scales with llm-compressor and saves a model copy with them |
+| `labs/*/run-setup.sh` (labs 02, 02b) | Python venvs for AIPerf and lm-eval, version freezes, image pulls |
 
 ## Related writing
 

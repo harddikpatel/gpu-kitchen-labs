@@ -1,0 +1,127 @@
+# AIPerf Server Metrics Export (CSV)
+# aiperf_version: 0.15.0
+# schema_version: 1.0
+# benchmark_id: f85fd4c0addb
+# Note: Same benchmark_id and version appear in JSON and Parquet exports
+#
+Endpoint,Type,Metric,Unit,avg,min,max,std,p1,p5,p10,p25,p50,p75,p90,p95,p99,engine,model_name,reason,sleep_state,Description
+localhost:8000,gauge,process_max_fds,,1048576.0000,1048576.0000,1048576.0000,0.0000,1048576.0000,1048576.0000,1048576.0000,1048576.0000,1048576.0000,1048576.0000,1048576.0000,1048576.0000,1048576.0000,,,,,Maximum number of open file descriptors.
+localhost:8000,gauge,process_open_fds,,60.9899,59.0000,61.0000,0.1418,61.0000,61.0000,61.0000,61.0000,61.0000,61.0000,61.0000,61.0000,61.0000,,,,,Number of open file descriptors.
+localhost:8000,gauge,process_resident_memory_bytes,bytes,1863456572.4623,1861976064.0000,1863569408.0000,189317.1633,1863152189.4400,1863307264.0000,1863307264.0000,1863438336.0000,1863569408.0000,1863569408.0000,1863569408.0000,1863569408.0000,1863569408.0000,,,,,Resident memory size in bytes.
+localhost:8000,gauge,process_start_time_seconds,seconds,1798642400.5100,1798642400.5100,1798642400.5100,0.0000,1798642400.5100,1798642400.5100,1798642400.5100,1798642400.5100,1798642400.5100,1798642400.5100,1798642400.5100,1798642400.5100,1798642400.5100,,,,,Start time of the process since unix epoch in seconds.
+localhost:8000,gauge,process_virtual_memory_bytes,bytes,9603040734.5528,9594716160.0000,9603125248.0000,840887.4579,9602957066.2400,9603125248.0000,9603125248.0000,9603125248.0000,9603125248.0000,9603125248.0000,9603125248.0000,9603125248.0000,9603125248.0000,,,,,Virtual memory size in bytes.
+localhost:8000,gauge,vllm:kv_cache_usage_perc,ratio,0.0405,0.0000,0.0467,0.0125,0.0000,0.0000,0.0418,0.0418,0.0442,0.0442,0.0467,0.0467,0.0467,0,unsloth/Llama-3.1-8B-Instruct,,,KV-cache usage. 1 means 100 percent usage.
+localhost:8000,gauge,vllm:num_requests_running,requests,0.9146,0.0000,1.0000,0.2802,0.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0,unsloth/Llama-3.1-8B-Instruct,,,Number of requests in model execution batches.
+localhost:8000,gauge,vllm:num_requests_waiting,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,unsloth/Llama-3.1-8B-Instruct,,,Number of requests waiting to be processed.
+localhost:8000,gauge,vllm:engine_sleep_state,,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,0,unsloth/Llama-3.1-8B-Instruct,,awake,Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.
+localhost:8000,gauge,vllm:engine_sleep_state,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,unsloth/Llama-3.1-8B-Instruct,,discard_all,Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.
+localhost:8000,gauge,vllm:engine_sleep_state,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,unsloth/Llama-3.1-8B-Instruct,,weights_offloaded,Engine sleep state; awake = 0 means engine is sleeping; awake = 1 means engine is awake; weights_offloaded = 1 means sleep level 1; discard_all = 1 means sleep level 2.
+localhost:8000,gauge,vllm:num_requests_waiting_by_reason,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,unsloth/Llama-3.1-8B-Instruct,capacity,,"Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting."
+localhost:8000,gauge,vllm:num_requests_waiting_by_reason,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,unsloth/Llama-3.1-8B-Instruct,deferred,,"Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting."
+
+Endpoint,Type,Metric,Unit,total,rate,rate_avg,rate_min,rate_max,rate_std,engine,finished_reason,model_name,reason,source,generation,handler,method,status,Description
+localhost:8000,counter,process_cpu_seconds,seconds,2.1800,0.0323,,,,,,,,,,,,,,Total user and system CPU time spent in seconds.
+localhost:8000,counter,http_requests,requests,7.0000,0.1225,,,,,,,,,,,/v1/chat/completions,POST,2xx,"Total number of requests by method, status and handler."
+localhost:8000,counter,python_gc_collections,,0.0000,0.0000,,,,,,,,,,0,,,,Number of times this generation was collected
+localhost:8000,counter,python_gc_collections,,0.0000,0.0000,,,,,,,,,,1,,,,Number of times this generation was collected
+localhost:8000,counter,python_gc_collections,,0.0000,0.0000,,,,,,,,,,2,,,,Number of times this generation was collected
+localhost:8000,counter,python_gc_objects_collected,,0.0000,0.0000,,,,,,,,,,0,,,,Objects collected during gc
+localhost:8000,counter,python_gc_objects_collected,,0.0000,0.0000,,,,,,,,,,1,,,,Objects collected during gc
+localhost:8000,counter,python_gc_objects_collected,,0.0000,0.0000,,,,,,,,,,2,,,,Objects collected during gc
+localhost:8000,counter,python_gc_objects_uncollectable,,0.0000,0.0000,,,,,,,,,,0,,,,Uncollectable objects found during GC
+localhost:8000,counter,python_gc_objects_uncollectable,,0.0000,0.0000,,,,,,,,,,1,,,,Uncollectable objects found during GC
+localhost:8000,counter,python_gc_objects_uncollectable,,0.0000,0.0000,,,,,,,,,,2,,,,Uncollectable objects found during GC
+localhost:8000,counter,vllm:admission_rejections,,0.0000,0.0000,,,,,,,unsloth/Llama-3.1-8B-Instruct,max_num_queued_reqs,,,,,,"Number of admission attempts rejected by a queue limit, by reason."
+localhost:8000,counter,vllm:admission_rejections,,0.0000,0.0000,,,,,,,unsloth/Llama-3.1-8B-Instruct,max_num_queued_tokens,,,,,,"Number of admission attempts rejected by a queue limit, by reason."
+localhost:8000,counter,vllm:estimated_flops_per_gpu,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,Estimated number of floating point operations per GPU (for Model Flops Utilization calculations).
+localhost:8000,counter,vllm:estimated_read_bytes_per_gpu,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,Estimated number of bytes read from memory per GPU (for Model Flops Utilization calculations).
+localhost:8000,counter,vllm:estimated_write_bytes_per_gpu,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,Estimated number of bytes written to memory per GPU (for Model Flops Utilization calculations).
+localhost:8000,counter,vllm:external_prefix_cache_hits,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,"External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens."
+localhost:8000,counter,vllm:external_prefix_cache_queries,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,"External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens."
+localhost:8000,counter,vllm:generation_tokens,tokens,1024.0000,15.1687,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,Number of generation tokens processed.
+localhost:8000,counter,vllm:mm_cache_hits,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,"Multi-modal cache hits, in terms of number of cached items."
+localhost:8000,counter,vllm:mm_cache_queries,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,"Multi-modal cache queries, in terms of number of queried items."
+localhost:8000,counter,vllm:num_preemptions,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,Cumulative number of preemption from the engine.
+localhost:8000,counter,vllm:prefix_cache_hits,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,"Prefix cache hits, in terms of number of cached tokens."
+localhost:8000,counter,vllm:prefix_cache_queries,,8465.0000,125.3939,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,"Prefix cache queries, in terms of number of queried tokens."
+localhost:8000,counter,vllm:prompt_tokens,tokens,8465.0000,125.3939,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,Number of prefill tokens processed.
+localhost:8000,counter,vllm:prompt_tokens_cached,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,,,,,,Number of cached prompt tokens (local + external).
+localhost:8000,counter,vllm:prompt_tokens_by_source,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,external_kv_transfer,,,,,Number of prompt tokens by source.
+localhost:8000,counter,vllm:prompt_tokens_by_source,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,local_cache_hit,,,,,Number of prompt tokens by source.
+localhost:8000,counter,vllm:prompt_tokens_by_source,,8465.0000,125.3939,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,local_compute,,,,,Number of prompt tokens by source.
+localhost:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,device,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+localhost:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,disk,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+localhost:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,external_unspecified,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+localhost:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,host,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+localhost:8000,counter,vllm:prompt_tokens_cached_by_source,,0.0000,0.0000,,,,,0,,unsloth/Llama-3.1-8B-Instruct,,p2p,,,,,"Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits."
+localhost:8000,counter,vllm:request_success,requests,0.0000,0.0000,,,,,0,abort,unsloth/Llama-3.1-8B-Instruct,,,,,,,Count of successfully processed requests.
+localhost:8000,counter,vllm:request_success,requests,0.0000,0.0000,,,,,0,error,unsloth/Llama-3.1-8B-Instruct,,,,,,,Count of successfully processed requests.
+localhost:8000,counter,vllm:request_success,requests,8.0000,0.1185,,,,,0,length,unsloth/Llama-3.1-8B-Instruct,,,,,,,Count of successfully processed requests.
+localhost:8000,counter,vllm:request_success,requests,0.0000,0.0000,,,,,0,repetition,unsloth/Llama-3.1-8B-Instruct,,,,,,,Count of successfully processed requests.
+localhost:8000,counter,vllm:request_success,requests,0.0000,0.0000,,,,,0,stop,unsloth/Llama-3.1-8B-Instruct,,,,,,,Count of successfully processed requests.
+
+Endpoint,Type,Metric,Unit,count,count_rate,sum,sum_rate,avg,p1_estimate,p5_estimate,p10_estimate,p25_estimate,p50_estimate,p75_estimate,p90_estimate,p95_estimate,p99_estimate,request_type,engine,model_name,handler,method,Description,buckets
+localhost:8000,histogram,http_request_duration_highr_seconds,seconds,8,0.1185,63.1108,0.9349,7.8889,7.8700,7.8716,7.8735,7.8792,7.8889,7.8985,7.9042,7.9061,7.9077,,,,,,Latency with many buckets but no API specific labels. Made for more accurate percentile calculations.,0.01=0;0.025=0;0.05=0;0.075=0;0.1=0;0.25=0;0.5=0;0.75=0;1.0=0;1.5=0;2.0=0;2.5=0;3.0=0;3.5=0;4.0=0;4.5=0;5.0=0;7.5=0;10.0=8;30.0=8;60.0=8;+Inf=8
+localhost:8000,histogram,http_request_duration_seconds,seconds,7,0.1225,55.2351,0.9666,7.8907,1.1378,1.6891,2.3781,4.4454,7.8907,11.3361,13.4033,14.0924,14.6437,,,,/v1/chat/completions,POST,Latency with only few buckets by handler. Made to be only used if aggregation by handler is important.,0.1=0;0.5=0;1.0=0;+Inf=7
+localhost:8000,histogram,vllm:e2e_request_latency_seconds,seconds,8,0.1185,63.0965,0.9347,7.8871,7.8871,7.8871,7.8871,7.8871,7.8871,7.8871,7.8871,7.8871,7.8871,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of e2e request latency in seconds.,0.3=0;0.5=0;0.8=0;1.0=0;1.5=0;2.0=0;2.5=0;5.0=0;10.0=8;15.0=8;20.0=8;30.0=8;40.0=8;50.0=8;60.0=8;120.0=8;240.0=8;480.0=8;960.0=8;1920.0=8;7680.0=8;+Inf=8
+localhost:8000,histogram,vllm:inter_token_latency_seconds,seconds,1016,15.0502,60.5824,0.8974,0.0596,0.0546,0.0546,0.0547,0.0564,0.0595,0.0627,0.0646,0.0653,0.0658,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of inter-token latency in seconds.,0.01=0;0.025=0;0.05=0;0.075=1016;0.1=1016;0.15=1016;0.2=1016;0.3=1016;0.4=1016;0.5=1016;0.75=1016;1.0=1016;2.5=1016;5.0=1016;7.5=1016;10.0=1016;20.0=1016;40.0=1016;80.0=1016;+Inf=1016
+localhost:8000,histogram,vllm:iteration_tokens_total,tokens,1024,15.1687,9489.0000,140.5626,9.2666,0.0000,0.0317,0.0821,0.2331,0.4848,0.7366,0.8876,0.9379,0.9782,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of number of tokens per engine_step.,1.0=1016;8.0=1016;16.0=1016;32.0=1016;64.0=1016;128.0=1016;256.0=1016;512.0=1016;1024.0=1016;2048.0=1024;4096.0=1024;8192.0=1024;16384.0=1024;+Inf=1024
+localhost:8000,histogram,vllm:request_decode_time_seconds,seconds,8,0.1185,60.5824,0.8974,7.5728,7.5728,7.5728,7.5728,7.5728,7.5728,7.5728,7.5728,7.5728,7.5728,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of time spent in DECODE phase for request.,0.3=0;0.5=0;0.8=0;1.0=0;1.5=0;2.0=0;2.5=0;5.0=0;10.0=8;15.0=8;20.0=8;30.0=8;40.0=8;50.0=8;60.0=8;120.0=8;240.0=8;480.0=8;960.0=8;1920.0=8;7680.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_generation_tokens,tokens,8,0.1185,1024.0000,15.1687,128.0000,100.0000,100.0000,100.0000,105.1562,125.6250,147.5000,160.6250,165.0000,168.5000,,0,unsloth/Llama-3.1-8B-Instruct,,,Number of generation tokens processed.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=0;100.0=0;200.0=8;500.0=8;1000.0=8;2000.0=8;5000.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_inference_time_seconds,seconds,8,0.1185,63.0505,0.9340,7.8813,7.8813,7.8813,7.8813,7.8813,7.8813,7.8813,7.8813,7.8813,7.8813,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of time spent in RUNNING phase for request.,0.3=0;0.5=0;0.8=0;1.0=0;1.5=0;2.0=0;2.5=0;5.0=0;10.0=8;15.0=8;20.0=8;30.0=8;40.0=8;50.0=8;60.0=8;120.0=8;240.0=8;480.0=8;960.0=8;1920.0=8;7680.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_max_num_generation_tokens,tokens,8,0.1185,1024.0000,15.1687,128.0000,100.0000,100.0000,100.0000,105.1562,125.6250,147.5000,160.6250,165.0000,168.5000,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of maximum number of requested generation tokens.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=0;100.0=0;200.0=8;500.0=8;1000.0=8;2000.0=8;5000.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_num_preemptions,,8,0.1185,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of the number of times a request was preempted.,1.0=8;2.0=8;3.0=8;4.0=8;5.0=8;10.0=8;20.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_params_max_tokens,tokens,8,0.1185,1024.0000,15.1687,128.0000,100.0000,100.0000,100.0000,105.1562,125.6250,147.5000,160.6250,165.0000,168.5000,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of the max_tokens request parameter.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=0;100.0=0;200.0=8;500.0=8;1000.0=8;2000.0=8;5000.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_params_n,,8,0.1185,8.0000,0.1185,1.0000,0.4713,0.5062,0.5500,0.6813,0.9000,1.0000,1.0000,1.0000,1.0000,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of the n request parameter.,1.0=8;2.0=8;5.0=8;10.0=8;20.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_prefill_kv_computed_tokens,tokens,8,0.1185,8465.0000,125.3939,1058.1250,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of new KV tokens computed during prefill (excluding cached tokens).,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=0;100.0=0;200.0=0;500.0=0;1000.0=0;2000.0=8;5000.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_prefill_time_seconds,seconds,8,0.1185,2.4681,0.0366,0.3085,0.2935,0.2958,0.2986,0.3032,0.3085,0.3148,0.3188,0.3202,0.3212,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of time spent in PREFILL phase for request.,0.3=1;0.5=8;0.8=8;1.0=8;1.5=8;2.0=8;2.5=8;5.0=8;10.0=8;15.0=8;20.0=8;30.0=8;40.0=8;50.0=8;60.0=8;120.0=8;240.0=8;480.0=8;960.0=8;1920.0=8;7680.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_prompt_tokens,tokens,8,0.1185,8465.0000,125.3939,1058.1250,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,1058.1272,,0,unsloth/Llama-3.1-8B-Instruct,,,Number of prefill tokens processed.,1.0=0;2.0=0;5.0=0;10.0=0;20.0=0;50.0=0;100.0=0;200.0=0;500.0=0;1000.0=0;2000.0=8;5000.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_queue_time_seconds,seconds,8,0.1185,0.0002,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of time spent in WAITING phase for request.,0.3=8;0.5=8;0.8=8;1.0=8;1.5=8;2.0=8;2.5=8;5.0=8;10.0=8;15.0=8;20.0=8;30.0=8;40.0=8;50.0=8;60.0=8;120.0=8;240.0=8;480.0=8;960.0=8;1920.0=8;7680.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_time_per_output_token_seconds,seconds,8,0.1185,0.4770,0.0071,0.0596,0.0596,0.0596,0.0596,0.0596,0.0596,0.0596,0.0596,0.0596,0.0596,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of time_per_output_token_seconds per request.,0.01=0;0.025=0;0.05=0;0.075=8;0.1=8;0.15=8;0.2=8;0.3=8;0.4=8;0.5=8;0.75=8;1.0=8;2.5=8;5.0=8;7.5=8;10.0=8;20.0=8;40.0=8;80.0=8;+Inf=8
+localhost:8000,histogram,vllm:time_to_first_token_seconds,seconds,8,0.1185,2.5174,0.0373,0.3147,0.2699,0.2706,0.2715,0.2809,0.3110,0.3429,0.3620,0.3683,0.3734,,0,unsloth/Llama-3.1-8B-Instruct,,,Histogram of time to first token in seconds.,0.001=0;0.005=0;0.01=0;0.02=0;0.04=0;0.06=0;0.08=0;0.1=0;0.25=0;0.5=8;0.75=8;1.0=8;2.5=8;5.0=8;7.5=8;10.0=8;20.0=8;40.0=8;80.0=8;160.0=8;640.0=8;2560.0=8;+Inf=8
+localhost:8000,histogram,vllm:request_render_duration_seconds,seconds,7,0.1080,0.0264,0.0004,0.0038,0.0027,0.0028,0.0029,0.0032,0.0038,0.0043,0.0046,0.0047,0.0048,chat,,unsloth/Llama-3.1-8B-Instruct,,,"Time spent rendering a request, including chat templating, tokenization, and multimodal preprocessing.",0.0001=0;0.00025=0;0.0005=0;0.001=0;0.0025=0;0.005=7;0.01=7;0.025=7;0.05=7;0.1=7;0.25=7;0.5=7;1.0=7;2.5=7;5.0=7;10.0=7;+Inf=7
+
+Endpoint,Metric,Key,Value,Description
+localhost:8000,python_info,implementation,CPython,Python platform information
+localhost:8000,python_info,major,3,Python platform information
+localhost:8000,python_info,minor,14,Python platform information
+localhost:8000,python_info,patchlevel,10,Python platform information
+localhost:8000,python_info,version,3.14.10,Python platform information
+localhost:8000,vllm:cache_config_info,_block_size_resolved,True,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,_extensible_kv_cache_resolved,True,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,block_size,64,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,cache_dtype,auto,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,cache_hit_alignment_tokens,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,effective_attention_block_size,64,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,enable_extensible_kv_cache,True,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,enable_mamba_shared_prefix_checkpoint,False,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,enable_prefix_caching,True,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,engine,0,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,gpu_memory_utilization,0.9,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,hash_block_size,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,is_attention_free,False,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_cache_dtype_skip_layers,[],Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_cache_layout,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_cache_max_concurrency,3.1875,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_cache_memory_bytes,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_cache_size_tokens,26112,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_offloading_backend,native,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_offloading_size,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,kv_sharing_fast_prefill,False,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,mamba_block_size,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,mamba_cache_dtype,auto,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,mamba_page_size_padded,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,mamba_ssm_cache_dtype,auto,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,num_cpu_blocks,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,num_gpu_blocks,408,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,num_gpu_blocks_override,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,prefix_cache_retention_interval,0,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,prefix_caching_hash_algo,sha256,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,prefix_match_unit,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,replayssm_buffer_len,16,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,skip_page_size_padded,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,sliding_window,None,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,swa_bounded_replay,True,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,use_kda_recoverssm,False,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,use_replayssm,False,Information of the LLMEngine CacheConfig
+localhost:8000,vllm:cache_config_info,user_specified_block_size,False,Information of the LLMEngine CacheConfig

@@ -1,0 +1,91 @@
+# vLLM loading the model from Hugging Face (cold start run 1).
+# Scales from 0: Karpenter launches a g6.xlarge for it and removes the node when it scales back to 0.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-hf
+  namespace: lab03
+spec:
+  selector:
+    app: vllm-hf
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-hf
+  namespace: lab03
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: vllm-hf
+  template:
+    metadata:
+      labels:
+        app: vllm-hf
+    spec:
+      serviceAccountName: vllm
+      nodeSelector:
+        karpenter.sh/nodepool: gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: vllm
+          # Same image and digest as the EC2 labs
+          image: vllm/vllm-openai:v0.35.0-x86_64@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff
+          args:
+            - --model
+            - Qwen/Qwen2.5-7B-Instruct
+            - --revision
+            - a09a35458c702b33eeacc393d103063234e8bc28
+            - --served-model-name
+            - qwen2.5-7b
+            - --max-model-len
+            - "8192"
+            - --gpu-memory-utilization
+            - "0.90"
+          env:
+            # Model cache on the node's NVMe disk (emptyDir sits on the RAID0 volume)
+            - name: HF_HOME
+              value: /models
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            # Up to 20 minutes for the image pull and model load
+            failureThreshold: 240
+          resources:
+            requests:
+              cpu: "2"
+              memory: 10Gi
+              nvidia.com/gpu: 1
+            limits:
+              memory: 14Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: shm
+              mountPath: /dev/shm
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+        - name: models
+          emptyDir:
+            sizeLimit: 40Gi

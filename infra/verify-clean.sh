@@ -4,7 +4,8 @@
 #   ./verify-clean.sh                       Read-only: list anything left in AWS. Exit 1 if something is found.
 #   ./verify-clean.sh --pre-destroy <ctx>   EKS labs only, run BEFORE `terraform destroy`:
 #                                           delete lab workloads and Karpenter NodePools in kube context <ctx>,
-#                                           wait until Karpenter has removed its nodes, then run the AWS check.
+#                                           wait until Karpenter has removed its nodes, delete the EC2NodeClasses
+#                                           (Karpenter then removes the instance profiles it made), then run the AWS check.
 #                                           Refuses unless <ctx> is an EKS cluster named upskill* in ACCOUNT_ID.
 #
 # Why the pre-destroy step: Karpenter nodes, load balancers and EBS volumes created from inside
@@ -65,27 +66,28 @@ pre_destroy() {
   echo "  ingresses  : all, in all namespaces"
   echo "  PVCs       : all, in namespace default"
   echo "  NodePools  : ${nodepools[*]:-none}"
+  echo "  EC2NodeClasses: all"
   read -r -p "Type 'delete' to continue: " answer
   [[ "$answer" == "delete" ]] || { echo "Aborted."; exit 2; }
 
-  echo "-- 1/4 ingresses and LoadBalancer services (releases ALB/NLB)"
+  echo "-- 1/5 ingresses and LoadBalancer services (releases ALB/NLB)"
   $k delete ingress -A --all --wait=true --timeout=300s || true
   while read -r item; do
     [[ -n "$item" ]] && $k delete svc -n "${item%%/*}" "${item##*/}" --wait=true --timeout=300s
   done <<<"$lb_default"
 
-  echo "-- 2/4 lab namespaces (workloads, PVCs, EBS volumes)"
+  echo "-- 2/5 lab namespaces (workloads, PVCs, EBS volumes)"
   for ns in "${ns_list[@]}"; do
     $k delete ns "$ns" --wait=true --timeout=600s
   done
   $k delete pvc -n default --all --wait=true --timeout=300s || true
 
-  echo "-- 3/4 Karpenter NodePools (drains and terminates their nodes)"
+  echo "-- 3/5 Karpenter NodePools (drains and terminates their nodes)"
   for np in "${nodepools[@]}"; do
     $k delete nodepool "$np" --wait=true --timeout=600s
   done
 
-  echo "-- 4/4 wait for Karpenter NodeClaims to be gone"
+  echo "-- 4/5 wait for Karpenter NodeClaims to be gone"
   local end=$(( $(date +%s) + WAIT_SECONDS ))
   local left=""
   while :; do
@@ -97,6 +99,10 @@ pre_destroy() {
     [[ $(date +%s) -ge $end ]] && { echo "NodeClaims still present after ${WAIT_SECONDS}s: $left"; exit 1; }
     sleep 15
   done
+  echo "-- 5/5 EC2NodeClasses (Karpenter deletes the instance profiles it created for them)"
+  # A leftover instance profile keeps the node role attached, and terraform destroy then fails on that role.
+  $k delete ec2nodeclasses --all --wait=true --timeout=300s 2>/dev/null || true
+
   echo "Kubernetes side clean. Now run: terraform destroy"
 }
 
@@ -128,6 +134,11 @@ aws_check() {
   local eks
   eks=$(aws eks list-clusters --region "$REGION" --query 'clusters[]' --output text)
   [[ -n "$eks" ]] && { echo "$eks"; found=1; } || echo "none"
+
+  echo "-- IAM instance profiles named upskill* (Karpenter makes one per EC2NodeClass)"
+  local profiles
+  profiles=$(aws iam list-instance-profiles --query "InstanceProfiles[?starts_with(InstanceProfileName,'upskill')].InstanceProfileName" --output text)
+  [[ -n "$profiles" ]] && { echo "$profiles"; found=1; } || echo "none"
 
   echo "-- Other resources still tagged $TAG_KEY=$TAG_VALUE"
   local tagged

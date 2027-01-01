@@ -1,0 +1,63 @@
+# Copies the model from Hugging Face to the lab bucket, one file at a time, so it fits on the
+# small system node (each file is deleted after upload). Runs on the system node: no GPU needed.
+# install.sh fills in ${MODELS_BUCKET}.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-to-s3
+  namespace: lab03
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      # Pod Identity role with write access to the lab bucket only
+      serviceAccountName: model-loader
+      restartPolicy: Never
+      nodeSelector:
+        karpenter.sh/controller: "true"
+      containers:
+        - name: copy
+          image: python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+          env:
+            - name: BUCKET
+              value: ${MODELS_BUCKET}
+            - name: MODEL
+              value: Qwen/Qwen2.5-7B-Instruct
+            - name: REVISION
+              value: a09a35458c702b33eeacc393d103063234e8bc28
+            - name: PREFIX
+              value: qwen2.5-7b-instruct
+            - name: AWS_REGION
+              value: us-east-1
+            - name: HF_HOME
+              value: /work/hf
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              pip install --quiet --no-cache-dir huggingface_hub==2.9.0 boto3==1.45.11
+              python - <<'PY'
+              import os, boto3
+              from huggingface_hub import HfApi, hf_hub_download
+              bucket, model, rev, prefix = (os.environ[k] for k in ("BUCKET", "MODEL", "REVISION", "PREFIX"))
+              s3 = boto3.client("s3")
+              files = HfApi().list_repo_files(model, revision=rev)
+              for name in files:
+                  path = hf_hub_download(model, name, revision=rev, local_dir="/work/dl")
+                  s3.upload_file(path, bucket, f"{prefix}/{name}")
+                  os.remove(path)
+                  print("uploaded", name, flush=True)
+              print("done", len(files), "files", flush=True)
+              PY
+          volumeMounts:
+            - name: work
+              mountPath: /work
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+      volumes:
+        - name: work
+          emptyDir:
+            sizeLimit: 8Gi

@@ -1,0 +1,45 @@
+# GPU nodes for lab 03. install.sh fills in the ${...} values from `terraform output install_env`.
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: gpu
+spec:
+  role: ${KARPENTER_NODE_ROLE}
+  # EKS optimized AL2023. On a GPU instance type Karpenter picks the NVIDIA variant
+  # (driver and container toolkit built in). The device plugin comes from install.sh.
+  amiSelectorTerms:
+    - alias: al2023@latest
+  subnetSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: ${CLUSTER_NAME}
+  securityGroupSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: ${CLUSTER_NAME}
+  # Public subnets and no NAT gateway, so the node needs a public IP to reach ECR, Hugging Face and S3
+  associatePublicIPAddress: true
+  # Put kubelet and containerd on the local NVMe disk (g6.xlarge: 250 GB), so images and model files avoid EBS
+  instanceStorePolicy: RAID0
+  # IMDSv2 only, hop limit 1: pods can't reach the node's instance credentials
+  metadataOptions:
+    httpEndpoint: enabled
+    httpProtocolIPv6: disabled
+    httpPutResponseHopLimit: 1
+    httpTokens: required
+  blockDeviceMappings:
+    - deviceName: /dev/xvda
+      ebs:
+        volumeSize: 40Gi
+        volumeType: gp3
+        encrypted: true
+        deleteOnTermination: true
+  tags:
+    karpenter.sh/discovery: ${CLUSTER_NAME}
+    project: gpu-kitchen-labs
+    lab: lab-03
+  # SOCI parallel pull and unpack: faster pulls of the multi-GB vLLM image
+  userData: |
+    apiVersion: node.eks.aws/v1alpha1
+    kind: NodeConfig
+    spec:
+      featureGates:
+        FastImagePull: true

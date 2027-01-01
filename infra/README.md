@@ -5,7 +5,7 @@ Each lab group gets its own Terraform stack with everything it needs (IAM role, 
 | Stack | Labs | What |
 | ----- | ---- | ---- |
 | [ec2-gpu-box](ec2-gpu-box/) | 01, 02 | One spot GPU instance (g6.xlarge), SSM access only, no inbound ports, auto-shutdown |
-| eks-gpu (coming later) | 03-07 | EKS + Karpenter GPU NodePools, based on the official EKS AI/ML Terraform guide |
+| [eks-gpu](eks-gpu/) | 03-07 | EKS 1.37 in public subnets (no NAT), one t3.medium system node, Karpenter for GPU nodes, S3 bucket for model weights, Pod Identity roles |
 | [verify-clean.sh](verify-clean.sh) | all | Pre-destroy Kubernetes cleanup for the EKS labs, plus a read-only check for AWS leftovers |
 
 Use a sandbox AWS account in `us-east-1`. The stacks use the `default` profile unless you set `AWS_PROFILE` and `-var aws_profile=...`. Terraform state stays local and is git-ignored.
@@ -23,24 +23,26 @@ All resources carry the tags `project=gpu-kitchen-labs`, `lab=<lab id>` and `man
 | 3. Apply | `terraform apply lab.tfplan` | Create the role, security group and spot instance (billing starts) |
 | 4. Connect | `$(terraform output -raw connect)` | Shell through SSM, no SSH key, no open port |
 | 5. Lab work | see [../labs/lab-01-ec2-vllm.md](../labs/lab-01-ec2-vllm.md) | |
+| 5b. Fetch results | `../fetch-scp.sh <results-dir> <local-dir>` | One tar stream over SSH through SSM, with a one-time key that is removed after; no open port, no key pair |
 | 6. Destroy | `terraform destroy` | Remove everything; billing stops |
 | 7. Verify | `../verify-clean.sh` | Confirm nothing billable is left (exit 0 = clean) |
 
 Options: `-var use_spot=false` (on-demand if spot capacity is short), `-var availability_zone=us-east-1a`, `-var lab=lab-02`, `-var auto_shutdown_minutes=180`.
 
-## Session flow: eks-gpu (planned, labs 03-07)
+## Session flow: eks-gpu (labs 03-07)
 
-The `eks-gpu/` stack is not in this repository yet. The table is the planned flow; the `--pre-destroy` mode of `verify-clean.sh` it relies on already exists.
+The full lab 03 run, with the add-on install and the measurements, is in [../labs/lab-03-eks-karpenter/README.md](../labs/lab-03-eks-karpenter/README.md). `my_ip_cidr` is required: only that address can reach the EKS API.
 
 | Step | Command | Why |
 | ---- | ------- | --- |
-| 1. Apply | `terraform apply` in `eks-gpu/` | Cluster and Karpenter (about 15 min) |
-| 2. Lab work | Helm / kubectl / Argo CD on the cluster | |
-| 3. **Pre-destroy cleanup** | `../verify-clean.sh --pre-destroy <kube-context>` | Delete lab namespaces, ingresses, LoadBalancer services, PVCs and Karpenter NodePools, then wait until Karpenter has removed its nodes. Refuses any context that is not an `upskill*` EKS cluster in `$ACCOUNT_ID` |
+| 1. Plan | `cd eks-gpu && terraform init && terraform plan -var my_ip_cidr=$(curl -s https://checkip.amazonaws.com)/32 -out=lab.tfplan` | See what will be created |
+| 2. Apply | `terraform apply lab.tfplan` | Cluster, system node, Karpenter IAM and queue, bucket (about 15 min) |
+| 2b. Lab work | `install.sh` of the lab, then kubectl and Helm | |
+| 3. **Pre-destroy cleanup** | `../verify-clean.sh --pre-destroy <kube-context>` | Delete lab namespaces, ingresses, LoadBalancer services, PVCs and Karpenter NodePools, wait until Karpenter has removed its nodes, then delete the EC2NodeClasses so Karpenter removes its instance profiles. Refuses any context that is not an `upskill*` EKS cluster in `$ACCOUNT_ID` |
 | 4. Destroy | `terraform destroy` | Remove cluster, VPC, IAM |
 | 5. Verify | `../verify-clean.sh` | Confirm nothing billable is left |
 
-Never skip step 3. Karpenter nodes, load balancers and EBS volumes created from inside Kubernetes are not in Terraform state, so without the cleanup they stay, keep billing and block the VPC delete.
+Never skip step 3. Karpenter nodes, instance profiles, load balancers and EBS volumes created from inside Kubernetes are not in Terraform state, so without the cleanup they stay, keep billing and block the VPC delete.
 
 ## Cost guards
 

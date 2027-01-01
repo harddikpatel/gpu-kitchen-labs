@@ -33,6 +33,9 @@ spec:
     spec:
       # Needs no AWS access: the model comes from Hugging Face
       automountServiceAccountToken: false
+      # The Service is named sglang, so Kubernetes would inject SGLANG_PORT=tcp://...,
+      # which SGLang reads as its own setting and fails to start
+      enableServiceLinks: false
       nodeSelector:
         karpenter.sh/nodepool: gpu
       tolerations:
@@ -65,12 +68,16 @@ spec:
               path: /health
               port: 8000
             periodSeconds: 5
+            # SGLang's /health runs a 1-token generation and answers in about 1 s,
+            # so the default 1 s timeout fails it
+            timeoutSeconds: 5
             failureThreshold: 3
           startupProbe:
             httpGet:
               path: /health
               port: 8000
             periodSeconds: 5
+            timeoutSeconds: 5
             # Up to 20 minutes for the image pull and model load
             failureThreshold: 240
           resources:

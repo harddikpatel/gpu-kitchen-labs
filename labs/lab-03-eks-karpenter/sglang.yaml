@@ -1,0 +1,96 @@
+# SGLang on the lab 03 GPU node, for the mixed-chunk check (run 5).
+# Same image, model and memory setting as lab 2. sglang-mixed.sh switches --enable-mixed-chunk
+# on and off through the EXTRA_ARGS variable. Starts at 0 replicas.
+apiVersion: v1
+kind: Service
+metadata:
+  name: sglang
+  namespace: lab03
+spec:
+  selector:
+    app: sglang
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sglang
+  namespace: lab03
+spec:
+  replicas: 0
+  # Recreate, not RollingUpdate: the NodePool allows one GPU, so a second pod could never start
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: sglang
+  template:
+    metadata:
+      labels:
+        app: sglang
+    spec:
+      # Needs no AWS access: the model comes from Hugging Face
+      automountServiceAccountToken: false
+      nodeSelector:
+        karpenter.sh/nodepool: gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: sglang
+          # Same image and digest as labs 2 and 2b
+          image: lmsysorg/sglang:v1.0.1@sha256:a5e89fd879e37fe08dedf8f764c3a9af54a018350b5e316b73f4dea3942f1850
+          command: ["sh", "-c"]
+          # EXTRA_ARGS is empty or --enable-mixed-chunk; sglang-mixed.sh sets it
+          args:
+            - >-
+              exec python3 -m sglang.launch_server
+              --model-path Qwen/Qwen2.5-7B-Instruct
+              --revision a09a35458c702b33eeacc393d103063234e8bc28
+              --host 0.0.0.0 --port 8000
+              --context-length 8192 --mem-fraction-static 0.82 --enable-metrics
+              $EXTRA_ARGS
+          env:
+            - name: EXTRA_ARGS
+              value: ""
+            - name: HF_HOME
+              value: /models
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+            # Up to 20 minutes for the image pull and model load
+            failureThreshold: 240
+          resources:
+            requests:
+              cpu: "2"
+              memory: 10Gi
+              nvidia.com/gpu: 1
+            limits:
+              memory: 14Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: shm
+              mountPath: /dev/shm
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+        - name: models
+          emptyDir:
+            sizeLimit: 40Gi

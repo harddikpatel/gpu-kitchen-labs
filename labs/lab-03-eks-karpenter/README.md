@@ -7,6 +7,7 @@ The EC2 labs kept one GPU box running. Here the GPU node exists only while a vLL
 1. From "scale to 1" to "Ready", how long does a cold start take, and which step is the biggest: launching the instance, the image pull, or the model load?
 2. Does streaming the weights from S3 with the Run:ai Model Streamer load faster than a download from Hugging Face?
 3. Once the pod is up, is vLLM on EKS as fast as on the EC2 box (same GPU, image and model)?
+4. In lab 2b SGLang ran fewer requests at once than vLLM at c=64 and c=128, and a larger KV pool did not help. Does `--enable-mixed-chunk` (prefill and decode in one batch, as vLLM does by default) close that gap?
 
 ## What runs where
 
@@ -19,6 +20,8 @@ The EC2 labs kept one GPU box running. Here the GPU node exists only while a vLL
 | NVIDIA device plugin | install.sh, Helm, GPU nodes only | 0.20.2 |
 | dcgm-exporter (GPU metrics) | install.sh, Helm, GPU nodes only | 4.10.0 |
 | vLLM | [vllm-hf.yaml](vllm-hf.yaml), [vllm-s3.yaml](vllm-s3.yaml) | v0.35.0, same digest as labs 1 and 2 |
+| SGLang | [sglang.yaml](sglang.yaml) | v1.0.1, same digest as labs 2 and 2b |
+| Load client for SGLang | [aiperf-job.yaml](aiperf-job.yaml), on the system node | AIPerf 0.15.0, same as labs 2 and 2b |
 | Model | `Qwen/Qwen2.5-7B-Instruct` BF16, commit `a09a3545`, 15.24 GB | same model as lab 2 |
 
 Why AL2023 and not Bottlerocket: AL2023 gives an SSM shell with `nvidia-smi` on the node, and the AWS guide for self-managed Karpenter uses it. Both support SOCI parallel pull and the NVMe RAID0 disk. The one real cost is that AL2023 needs the device plugin installed; Bottlerocket has it built in.
@@ -35,6 +38,9 @@ Why AL2023 and not Bottlerocket: AL2023 gives an SSM shell with `nvidia-smi` on 
 | [vllm-s3.yaml](vllm-s3.yaml) | vLLM that streams the model from S3 (`--load-format runai_streamer`, 16 streams) |
 | [coldstart.sh](coldstart.sh) | Scales one deployment from 0 to 1, waits for Ready, prints the time per step, scales back to 0 |
 | [bench.sh](bench.sh) | 160 requests at concurrency 16, 1,024 tokens in and 128 out, run inside the pod |
+| [sglang.yaml](sglang.yaml) | SGLang with the lab 2 settings (`--mem-fraction-static 0.82`, context 8,192); `--enable-mixed-chunk` is switched by the script |
+| [aiperf-job.yaml](aiperf-job.yaml) | The lab 2b loads: c = 16, 64, 128 with 96, 256, 512 requests |
+| [sglang-mixed.sh](sglang-mixed.sh) | Run 5: SGLang with the flag off, then on, same node and client, then scales to 0 |
 
 ## Access and security
 
@@ -63,12 +69,13 @@ Every step that creates or deletes AWS resources is marked. Run them from `infra
 | 7. Run 2: scale to 0 | wait until `kubectl --context $CLUSTER_NAME get nodes -l karpenter.sh/nodepool=gpu` is empty (coldstart.sh already scaled to 0) | 2 min |
 | 8. Run 3: cold start, S3 streamer | `./coldstart.sh s3` | 5 to 10 min |
 | 9. Run 4: load check | `kubectl --context $CLUSTER_NAME -n lab03 scale deploy/vllm-s3 --replicas=1`, wait for Ready, `./bench.sh s3`, then scale back to 0 | 10 min |
-| 10. Fetch results | already local: `results/` in this folder | |
-| 11. **Pre-destroy cleanup** | `ACCOUNT_ID=<your-account-id> ../verify-clean.sh --pre-destroy $CLUSTER_NAME` | 3 min |
-| 12. **Destroy** | `terraform destroy -var my_ip_cidr=...` (same IP as in step 1) | about 10 min |
-| 13. Verify | `../verify-clean.sh` (exit 0 = clean) | 1 min |
+| 10. Run 5: SGLang mixed-chunk | `./sglang-mixed.sh` (scales vLLM to 0 first) | 30 to 40 min |
+| 11. Fetch results | already local: `results/` in this folder | |
+| 12. **Pre-destroy cleanup** | `ACCOUNT_ID=<your-account-id> ../verify-clean.sh --pre-destroy $CLUSTER_NAME` | 3 min |
+| 13. **Destroy** | `terraform destroy -var my_ip_cidr=...` (same IP as in step 1) | about 10 min |
+| 14. Verify | `../verify-clean.sh` (exit 0 = clean) | 1 min |
 
-Steps 5 to 9 run from `labs/lab-03-eks-karpenter`. Never skip step 11: Karpenter nodes and instance profiles are not in Terraform state.
+Steps 5 to 10 run from `labs/lab-03-eks-karpenter`. Never skip step 12: Karpenter nodes and instance profiles are not in Terraform state.
 
 To see GPU metrics while a GPU node runs: `kubectl --context $CLUSTER_NAME -n gpu-monitoring port-forward ds/dcgm-exporter 9400`, then `curl -s localhost:9400/metrics | grep DCGM_FI_DEV_GPU_UTIL`.
 
@@ -78,10 +85,10 @@ To see GPU metrics while a GPU node runs: `kubectl --context $CLUSTER_NAME -n gp
 | ---- | ---- | ------------- |
 | EKS control plane | 0.10 USD/h | 0.30 USD |
 | t3.medium system node | 0.0416 USD/h | 0.13 USD |
-| g6.xlarge, only while a vLLM pod runs (about 1 h in total) | spot about 0.64 to 0.73, on-demand 0.8048 USD/h | 0.65 to 0.80 USD |
+| g6.xlarge, only while a vLLM or SGLang pod runs (about 1.5 h in total) | spot about 0.64 to 0.73, on-demand 0.8048 USD/h | 1.00 to 1.20 USD |
 | Public IPv4 addresses (system node, GPU node) | 0.005 USD/h each | 0.03 USD |
 | S3 (15 GB for a few hours), EBS root volumes | small | under 0.10 USD |
-| **Total** | | **about 1.20 to 1.40 USD**, about 2 to 2.50 USD if the session runs long |
+| **Total** | | **about 1.60 to 1.80 USD**, about 2.50 to 3 USD if the session runs long |
 
 No NAT gateway (it would add 0.045 USD/h plus data charges), no control plane logs, no customer KMS key.
 
@@ -95,6 +102,8 @@ No NAT gateway (it would add 0.045 USD/h plus data charges), no control plane lo
 | Model load, Hugging Face | 1 to 2 min | 15 GB download, then load to GPU |
 | Model load, S3 streamer | under 1 min | Parallel reads from S3 straight to GPU memory |
 | torch.compile and CUDA graphs | 30 to 90 s | Same as on EC2; not cached between cold starts here |
+
+Run 5 on paper: with the flag on, SGLang should keep more requests running at c=64 and c=128, so TTFT drops and ITL rises a little, as vLLM showed in lab 2b. The client talks to SGLang through the cluster network instead of localhost, so compare the two SGLang runs with each other first, and with lab 2b only loosely.
 
 Things to check during the run, not known in advance:
 

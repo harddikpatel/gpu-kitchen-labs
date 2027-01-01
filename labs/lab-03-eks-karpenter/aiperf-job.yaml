@@ -1,0 +1,55 @@
+# Load client for the SGLang check: AIPerf 0.15.0, the same client and loads as lab 2b
+# (1,024 tokens in, 128 out, c = 16, 64, 128). Runs on the system node, so the GPU serves only SGLang.
+# sglang-mixed.sh fills in ${TAG}.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aiperf-${TAG}
+  namespace: lab03
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      nodeSelector:
+        karpenter.sh/controller: "true"
+      containers:
+        - name: aiperf
+          image: python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+          env:
+            - name: TAG
+              value: ${TAG}
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              pip install --quiet --no-cache-dir "aiperf==0.15.0"
+              for p in 16:96 64:256 128:512; do
+                c=${p%:*}; n=${p#*:}
+                aiperf profile -m Qwen/Qwen2.5-7B-Instruct -u http://sglang.lab03:8000 \
+                  --endpoint-type chat --streaming --extra-inputs ignore_eos:true --random-seed 1234 \
+                  --ui-type none --artifact-dir /work/$TAG-c$c \
+                  --isl 1024 --isl-stddev 0 --osl 128 --osl-stddev 0 --concurrency $c --request-count $n \
+                  > /work/$TAG-c$c.log 2>&1 || { echo "$TAG-c$c FAILED"; tail -5 /work/$TAG-c$c.log; continue; }
+                python3 - "$(find /work/$TAG-c$c -name profile_export_aiperf.json | head -1)" "$TAG-c$c" <<'PY'
+              import json, sys
+              d = json.load(open(sys.argv[1])); g = lambda m, k: d.get(m, {}).get(k, float("nan"))
+              print(f"{sys.argv[2]:<16} ok={g('request_count','avg'):.0f} out_tok/s={g('output_token_throughput','avg'):.0f} "
+                    f"TTFT p50/p95={g('time_to_first_token','p50'):.0f}/{g('time_to_first_token','p95'):.0f} ms "
+                    f"ITL p50/p95={g('inter_token_latency','p50'):.1f}/{g('inter_token_latency','p95'):.1f} ms", flush=True)
+              PY
+                sleep 15
+              done
+          volumeMounts:
+            - name: work
+              mountPath: /work
+          resources:
+            requests:
+              cpu: "1"
+              memory: 1536Mi
+      volumes:
+        - name: work
+          emptyDir:
+            sizeLimit: 2Gi

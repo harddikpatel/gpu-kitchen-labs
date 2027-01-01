@@ -1,0 +1,7 @@
+SGLang mixed-chunk check on upskill-lab03
+base-c16         ok=96 out_tok/s=147 TTFT p50/p95=3530/12021 ms ITL p50/p95=75.9/93.0 ms
+base-c64         ok=256 out_tok/s=266 TTFT p50/p95=9527/28099 ms ITL p50/p95=132.6/194.1 ms
+base-c128        ok=512 out_tok/s=274 TTFT p50/p95=37476/56371 ms ITL p50/p95=139.8/198.5 ms
+mixed-c16        ok=96 out_tok/s=147 TTFT p50/p95=2915/11990 ms ITL p50/p95=75.8/89.8 ms
+mixed-c64        ok=256 out_tok/s=274 TTFT p50/p95=4507/14395 ms ITL p50/p95=187.4/195.1 ms
+mixed-c128       ok=512 out_tok/s=274 TTFT p50/p95=32790/42815 ms ITL p50/p95=191.1/199.1 ms

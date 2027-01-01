@@ -1,0 +1,29 @@
+deployment.apps/vllm-hf scaled
+Scaled vllm-hf to 1 at 08:44:10 UTC. Waiting for Ready (up to 25 min)...
+deployment.apps/vllm-hf condition met
+Cold start: vllm-hf on ip-10-40-14-73.ec2.internal (on-demand), nodeclaim gpu-25jqd
+Scale to 1 -> NodeClaim created                  12 s
+NodeClaim created -> EC2 instance launched        2 s
+Launched -> node registered                      28 s
+Registered -> initialized (GPU advertised)       20 s
+Initialized -> pod scheduled                      0 s
+Pod scheduled -> container started (pull)       178 s
+Container started -> Ready (model load)         182 s
+TOTAL scale to 1 -> Ready                       422 s
+Image pull: Successfully pulled image "vllm/vllm-openai:v0.35.0-x86_64@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff" in 2m56.276s (2m56.277s including waiting). Image size: 9998304875 bytes.
+vLLM log lines:
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:09<00:28,  9.46s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:19<00:19,  9.93s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:29<00:10, 10.09s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:39<00:00,  9.83s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:39<00:00,  9.86s/it]
+[default_loader.py:572] Loading weights took 39.45 seconds
+[model_runner.py:461] Model loading took 14.28 GiB memory and 110.504867 seconds
+[model_runner.py:1247] Graph capturing finished in 9 secs, took 0.46 GiB
+[kv_cache_utils.py:1218] GPU KV cache size: 71,680 tokens, Maximum concurrency for 8,192 tokens per request: 8.75x
+[core.py:445] init engine (profile, create kv cache, warmup model) took 36.46 s (compilation: 17.45 s)
+Scaling vllm-hf back to 0. Karpenter removes the node about 1 minute later.
+deployment.apps/vllm-hf scaled
+
+[exited with code 0]

@@ -1,0 +1,2 @@
+NAME     	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART           	APP VERSION
+karpenter	kube-system	1       	2027-01-01 09:38:08.696899641 +0100 CET	deployed	karpenter-1.16.0	1.16.0     

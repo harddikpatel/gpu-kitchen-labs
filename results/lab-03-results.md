@@ -54,7 +54,7 @@ After the streamer, the image pull is the largest step left (about 3 min for 10 
 | ---- | ------------- |
 | New node, model from Hugging Face | 422 s |
 | New node, model from S3 | 393 s (about 327 s with a clean pull) |
-| Same node, image cached, model from S3 (run 4) | about 105 s |
+| Same node, image cached, model from S3 (run 4) | about 97 s (scale to 1 at 09:06:54 UTC, Ready at 09:08:31, see `run4-console.txt`) |
 | Spot interruption notice | 120 s |
 
 A replacement on a new node takes 3 to 3.5 times the Spot notice. Only a warm node with the image already pulled comes back inside the 2 minutes. If the service must stay up through a Spot interruption, it needs a second replica or spare warm capacity. A faster cold start alone won't do it.

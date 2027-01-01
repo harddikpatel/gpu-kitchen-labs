@@ -155,6 +155,22 @@ aws_check() {
       *:security-group/*)      err=$(aws ec2 describe-security-groups --region "$REGION" --group-ids "$id" 2>&1 >/dev/null) || true ;;
       *:security-group-rule/*) err=$(aws ec2 describe-security-group-rules --region "$REGION" --security-group-rule-ids "$id" 2>&1 >/dev/null) || true ;;
       *:network-interface/*)   err=$(aws ec2 describe-network-interfaces --region "$REGION" --network-interface-ids "$id" 2>&1 >/dev/null) || true ;;
+      # Karpenter launches each node with an instant fleet and never deletes the record.
+      # An instant fleet never relaunches; skip it once it has no running instances.
+      *:fleet/*)
+        local ftype fleft
+        ftype=$(aws ec2 describe-fleets --region "$REGION" --fleet-ids "$id" \
+          --query 'Fleets[0].[Type,FleetState]' --output text 2>/dev/null) || true
+        fleft=$(aws ec2 describe-fleet-instances --region "$REGION" --fleet-id "$id" \
+          --query 'length(ActiveInstances)' --output text 2>/dev/null) || fleft=""
+        [[ "$ftype" == deleted* || "$ftype" == *$'\t'deleted* ]] && continue
+        [[ "$ftype" == instant* && "$fleft" == 0 ]] && continue ;;
+      # A closed or cancelled spot request costs nothing and drops out of the list after a few hours.
+      *:spot-instances-request/*)
+        local sstate
+        sstate=$(aws ec2 describe-spot-instance-requests --region "$REGION" --spot-instance-request-ids "$id" \
+          --query 'SpotInstanceRequests[0].State' --output text 2>&1) || true
+        [[ "$sstate" == closed || "$sstate" == cancelled || "$sstate" == *NotFound* ]] && continue ;;
     esac
     # Skip only when EC2 says the resource is gone; any other error keeps it in the report.
     [[ "$err" == *NotFound* ]] && continue
